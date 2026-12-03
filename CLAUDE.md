@@ -63,6 +63,9 @@ detail but not a developer — plain-language explanations for anything requirin
 
 ## Standing rules
 
+0. **Session start: check the Cowork queue.** Read `cowork-drafts/COWORK_HANDOFF.md` at the start
+   of every session for the current Cowork work queue (skip silently if the file doesn't exist yet).
+
 1. **End-of-session handoff.** At the end of every session (Cowork or Code), update `STATE.md`
    with what was done, what's next, and any blockers. This is the only way context survives
    between surfaces and sessions — don't skip it, even for small sessions.

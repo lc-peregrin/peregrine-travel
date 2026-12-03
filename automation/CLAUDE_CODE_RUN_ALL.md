@@ -38,3 +38,25 @@ Follow `automation/CLAUDE_CODE_HANDOFF_2026-07-24_BLOG.md` in full. Build `/blog
 Bali launch articles present). Beautiful typography-forward design on the existing tokens/fonts,
 full SEO (canonical, OG/Twitter, JSON-LD Article+BreadcrumbList, sitemap, robots), footer/nav link.
 Tests for 200 + title + canonical. Commit + push; update STATE.md.
+
+## 5. Embassy section expansion + country flags
+Follow `automation/CLAUDE_CODE_HANDOFF_2026-07-24_EMBASSY_FLAGS.md`. Use ONLY the verified quotes in
+`automation/EMBASSY_QUOTES_VERIFIED.md`. Add flags next to each country. Extends the Task 3 embassy
+section; no Claude Design needed. Commit + push; update STATE.md.
+
+## Reminder for Task 4 (blog)
+Blog copy + articles follow `WRITING_STYLE.md` (no em dashes, human voice) and posts need photos (hero
++ inline, with alt text). The current `content/blog/*.md` bodies are drafts being rewritten by Cowork.
+
+## 6. Voice + em-dash cleanup (do after 5)
+Cowork has rewritten the blog articles in the required voice (WRITING_STYLE.md, zero em dashes):
+`content/blog/proof-of-onward-travel-thailand.md` and `content/blog/flight-reservation-schengen-visa.md`
+(new, publish it). COMMIT and push these. Then do a careful site-wide em-dash scrub of ALL
+customer-facing copy that violates WRITING_STYLE.md: `public/index.html` currently has ~194 em dashes
+and `server.js` ~60 (hero, pillars, embassy section, footer, blog chrome, i18n dictionaries en/es/ru/hi,
+PDF fine print). Replace each em dash in VISIBLE / i18n copy with commas, full stops, parentheses or
+colons so it reads naturally. DO NOT change code logic, CSS, class names, or non-copy strings, and do
+not blindly find-replace, read each in context. Keep meaning intact. Run npm test, commit, push,
+update STATE.md.
+NOTE: `content/blog/proof-of-onward-travel-bali-indonesia.md` still has the old dashy voice; Cowork is
+rewriting it, do not publish-block on it, expect an updated file.

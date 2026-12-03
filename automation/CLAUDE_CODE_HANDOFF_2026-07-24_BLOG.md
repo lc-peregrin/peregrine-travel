@@ -54,3 +54,14 @@ rank on Google and funnel high-intent readers into the reservation tool. This is
 ## Nice-to-have (after the above)
 - Related-guides links at the foot of each article (same region).
 - A simple destinations filter on the index.
+
+## Voice & photos (added 2026-07-24 — important)
+- All blog copy and CTAs follow `WRITING_STYLE.md`: human, warm, cheeky/funny when it fits, and NO EM
+  DASHES EVER (use commas, full stops, parentheses, colons). It must read as human-written.
+- Posts MUST support photos: a hero image (front-matter `hero:` path + `heroAlt:`) and inline images
+  in the body, all with descriptive alt text. Build the template to render a hero image and inline
+  images cleanly and responsively.
+- NOTE: the two launch article `.md` files currently in `content/blog/` are first drafts in the wrong
+  (dashy, dry) voice. Cowork is rewriting them to WRITING_STYLE.md with image slots; build the blog
+  engine/design now, but expect the article bodies + images to be replaced before launch. Do not treat
+  the current article text as final.

@@ -49,6 +49,34 @@ For Claude Code's `seo` teammate. Grounded in peregrin/research/MARKET_RESEARCH.
 
 ## Pillar guides (highest commercial value)
 
+### /blog/best-onward-ticket-services-2026
+
+* Primary keyword: best onward ticket service
+* Intent: commercial (comparison)
+* Title: `Best Onward Ticket Services in 2026: Honest Comparison`
+* Meta: `Seven onward ticket services compared on price, validity window and whether the reservation is real and verifiable, as of July 2026.`
+* H1: `Best Onward Ticket Services in 2026`
+* Internal links: /blog/peregrin-vs-onwardticket · /blog/dummy-ticket-visa-application · /blog/how-to-show-proof-of-onward-travel
+* Schema: Article + FAQPage + BreadcrumbList
+* Note: table-led, neutral, all competitor data dated 27 Jul 2026; "not stated" used where a site doesn't answer, never a negative claim.
+
+### /blog/peregrin-vs-onwardticket
+
+* Primary keyword: peregrin vs onwardticket
+* Intent: commercial (branded comparison)
+* Title: `Peregrin vs OnwardTicket: Compared Honestly (2026)`
+* Meta: `Peregrin and OnwardTicket both sell onward travel reservations. Price, validity windows and verifiability compared side by side, as of July 2026.`
+* H1: `Peregrin vs OnwardTicket (2026)`
+* Internal links: /blog/best-onward-ticket-services-2026 · /blog/dummy-ticket-visa-application · /blog/onward-ticket-meaning
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/proof-of-onward-travel-{argentina,chile,laos,egypt,taiwan,ecuador,panama,guatemala,south-africa,jordan} + /blog/proof-of-accommodation-for-visa
+
+Published 2026-07-30 from the Cowork publish batch (peregrin-publish-batch-2026-07-30.zip). Titles
+follow the country pattern `Proof of Onward Travel for X (2026)` (all < 60), metas < 155, H1 = the
+guide's own heading, 3 cluster internal links each (regional neighbours + a pillar). Full values
+transcribed in site/seo-targets.js.
+
 ### /blog/dummy-ticket-visa-application
 
 * Primary keyword: dummy ticket for visa
@@ -190,3 +218,141 @@ For Claude Code's `seo` teammate. Grounded in peregrin/research/MARKET_RESEARCH.
 * H1: `Proof of Onward Travel for <Country>: What You Actually Need in 2026`
 * Internal links: the dummy-ticket pillar + 2 nearby/relevant country guides
 * Schema: Article + FAQPage + BreadcrumbList
+
+## SEO expansion rows (added 2026-07-25, in sync with seo-targets.js)
+
+### /blog/proof-of-onward-travel-brazil
+
+* Keyword: `proof of onward travel Brazil`
+* Title: `Proof of Onward Travel for Brazil (2026)`
+* Meta: `Brazil asks some travellers for an e-visa, and airlines check onward travel at the gate. Here's what proof of onward travel means for Brazil, and how.`
+* H1: `Proof of Onward Travel for Brazil: What You Actually Need in 2026`
+* Internal links: /blog/dummy-ticket-visa-application · /blog/proof-of-onward-travel-colombia · /blog/proof-of-onward-travel-peru
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/proof-of-onward-travel-cambodia
+
+* Keyword: `proof of onward travel Cambodia`
+* Title: `Proof of Onward Travel for Cambodia (2026)`
+* Meta: `Cambodia is easygoing until an airline check-in desk isn't. Here's what proof of onward travel means for Cambodia and how to show it without fuss.`
+* H1: `Proof of Onward Travel for Cambodia: What You Actually Need in 2026`
+* Internal links: /blog/dummy-ticket-visa-application · /blog/proof-of-onward-travel-vietnam · /blog/proof-of-onward-travel-thailand
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/proof-of-onward-travel-dubai
+
+* Keyword: `proof of onward travel UAE Dubai`
+* Title: `Proof of Onward Travel for Dubai (2026)`
+* Meta: `Flying into Dubai or the UAE? Airlines check for return or onward travel at the gate. Here's what proof of onward travel means, who asks, and how to.`
+* H1: `Proof of Onward Travel for the UAE and Dubai: What You Actually Need in 2026`
+* Internal links: /blog/dummy-ticket-visa-application · /blog/proof-of-onward-travel-morocco · /blog/proof-of-onward-travel-india
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/proof-of-onward-travel-georgia
+
+* Keyword: `proof of onward travel Georgia`
+* Title: `Proof of Onward Travel for Georgia (2026)`
+* Meta: `Georgia is famously easy to enter, but airlines can still ask for onward travel. Here's what proof of onward travel means for Georgia and how to show.`
+* H1: `Proof of Onward Travel for Georgia: What You Actually Need in 2026`
+* Internal links: /blog/dummy-ticket-visa-application · /blog/onward-ticket-turkey · /blog/proof-of-onward-travel-india
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/proof-of-onward-travel-india
+
+* Keyword: `proof of onward travel India`
+* Title: `Proof of Onward Travel for India (2026)`
+* Meta: `India's e-visa asks for return or onward travel, and airlines check at the gate. Here's what proof of onward travel means for India and how to show it.`
+* H1: `Proof of Onward Travel for India: What You Actually Need in 2026`
+* Internal links: /blog/dummy-ticket-visa-application · /blog/proof-of-onward-travel-nepal · /blog/proof-of-onward-travel-sri-lanka
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/proof-of-onward-travel-malaysia
+
+* Keyword: `proof of onward travel Malaysia`
+* Title: `Proof of Onward Travel for Malaysia (2026)`
+* Meta: `Malaysia waves a lot of people in visa-free, but the airline flying you there can still ask for onward travel at check-in. Here's what to have ready.`
+* H1: `Proof of Onward Travel for Malaysia: What You Actually Need in 2026`
+* Internal links: /blog/dummy-ticket-visa-application · /blog/proof-of-onward-travel-singapore · /blog/proof-of-onward-travel-thailand
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/proof-of-onward-travel-morocco
+
+* Keyword: `proof of onward travel Morocco`
+* Title: `Proof of Onward Travel for Morocco (2026)`
+* Meta: `Morocco is visa-free for many, but airlines still check onward travel at the gate. Here's what proof of onward travel means for Morocco, and how to.`
+* H1: `Proof of Onward Travel for Morocco: What You Actually Need in 2026`
+* Internal links: /blog/dummy-ticket-visa-application · /blog/proof-of-onward-travel-dubai · /blog/onward-ticket-turkey
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/proof-of-onward-travel-nepal
+
+* Keyword: `proof of onward travel Nepal`
+* Title: `Proof of Onward Travel for Nepal (2026)`
+* Meta: `Nepal offers visa on arrival for many, but airlines still check onward travel at the gate. Here's what proof of onward travel means for Nepal, and how.`
+* H1: `Proof of Onward Travel for Nepal: What You Actually Need in 2026`
+* Internal links: /blog/dummy-ticket-visa-application · /blog/proof-of-onward-travel-india · /blog/proof-of-onward-travel-sri-lanka
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/proof-of-onward-travel-singapore
+
+* Keyword: `proof of onward travel Singapore`
+* Title: `Proof of Onward Travel for Singapore (2026)`
+* Meta: `Singapore is strict, and airlines flying you in are stricter. Here's what proof of onward travel means for Singapore and how to show it without stress.`
+* H1: `Proof of Onward Travel for Singapore: What You Actually Need in 2026`
+* Internal links: /blog/dummy-ticket-visa-application · /blog/proof-of-onward-travel-malaysia · /blog/proof-of-onward-travel-thailand
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/proof-of-onward-travel-south-korea
+
+* Keyword: `proof of onward travel South Korea`
+* Title: `Proof of Onward Travel for South Korea (2026)`
+* Meta: `South Korea uses a K-ETA for many visa-free visitors, but the airline can still ask for onward travel at check-in. Here's what to have ready before you.`
+* H1: `Proof of Onward Travel for South Korea: What You Actually Need in 2026`
+* Internal links: /blog/dummy-ticket-visa-application · /blog/proof-of-onward-travel-japan · /blog/proof-of-onward-travel-vietnam
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/proof-of-onward-travel-sri-lanka
+
+* Keyword: `proof of onward travel Sri Lanka`
+* Title: `Proof of Onward Travel for Sri Lanka (2026)`
+* Meta: `Sri Lanka's ETA and airline check-in can both ask for onward travel. Here's what proof of onward travel means for Sri Lanka and how to show it calmly.`
+* H1: `Proof of Onward Travel for Sri Lanka: What You Actually Need in 2026`
+* Internal links: /blog/dummy-ticket-visa-application · /blog/proof-of-onward-travel-india · /blog/proof-of-onward-travel-nepal
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/how-to-show-proof-of-onward-travel
+
+* Keyword: `how to show proof of onward travel`
+* Title: `How to Show Proof of Onward Travel (2026)`
+* Meta: `Asked for proof of onward travel and not sure what to show? Here's how to show proof of onward travel at check-in and immigration, the honest way.`
+* H1: `How to Show Proof of Onward Travel: A Calm, Practical Guide for 2026`
+* Internal links: /blog/dummy-ticket-visa-application · /blog/flight-itinerary-for-visa-application · /blog/proof-of-onward-travel-thailand
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/onward-ticket-meaning
+
+* Keyword: `onward ticket meaning`
+* Title: `What an Onward Ticket Means (2026)`
+* Meta: `What does 'onward ticket' actually mean? Here's the plain-English definition, when airlines and borders ask for one, and how to show it without wasting.`
+* H1: `Onward Ticket Meaning: What It Actually Is and When You Need One in 2026`
+* Internal links: /blog/dummy-ticket-visa-application · /blog/how-to-show-proof-of-onward-travel · /blog/flight-itinerary-for-visa-application
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/onward-ticket-schengen-visa
+
+* Keyword: `onward ticket for a Schengen visa`
+* Title: `Onward Ticket for a Schengen Visa (2026)`
+* Meta: `A Schengen visa needs proof you'll leave. Here's what an onward ticket for a Schengen visa really means, who checks it, and how to show it without.`
+* H1: `Onward Ticket for a Schengen Visa: What You Actually Need in 2026`
+* Internal links: /blog/flight-reservation-schengen-visa · /blog/dummy-ticket-visa-application · /blog/flight-itinerary-for-visa-application
+* Schema: Article + FAQPage + BreadcrumbList
+
+### /blog/return-flight-ticket-for-visa-application
+
+* Keyword: `return flight ticket for visa application`
+* Title: `Return Flight Ticket for a Visa (2026)`
+* Meta: `Most visa applications ask for a return or onward flight, but almost none want you to buy one before approval. Here's what they really mean, and how to.`
+* H1: `Return Flight Ticket for a Visa Application: What You Actually Need in 2026`
+* Internal links: /blog/dummy-ticket-visa-application · /blog/flight-itinerary-for-visa-application · /blog/flight-reservation-schengen-visa
+* Schema: Article + FAQPage + BreadcrumbList
+

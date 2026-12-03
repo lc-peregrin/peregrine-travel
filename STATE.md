@@ -17,8 +17,8 @@
   checkout_started, payment_clicked; route_entered/details_entered only exist from 3 Dec so they
   showed 0). One HogQL query counts each step only for people who did every step above, so steps
   never grow; Paid (Stripe) is capped at Clicked pay with a note if analytics missed a payer.
-  "Payment to email" tile is now the median. Tests 282/282. Live numbers NOT yet eyeballed: needs
-  Liam signed in on www.peregrin.travel/admin/overview.
+  "Payment to email" tile is now the median. Tests 282/282. Verified live 3 Dec: 7d 163 > 56 > 41 > 12 > 4,
+  30d 733 > 323 > 52 > 12 > 4, today 26 > 6 > 6 > 4 > 2; median 13 min.
 - Note: the July guide "Dummy Ticket for a Visa Application" (targets that search term, steers to
   a real reservation) shows in Popular guides lists. It doesn't call our product dummy; left as is. Extras found in review: privacy page no longer repeats its title in the card;
   ordinary guides now carry "By Liam, founder of Peregrin"; desktop comparison table prices wrap.
