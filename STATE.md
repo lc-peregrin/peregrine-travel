@@ -1,7 +1,555 @@
 # Peregrin Travel — state
 
-Last updated: 2026-07-24, Claude Code — RUN_ALL rev 2: blog shipped (the traffic engine). Privacy
-live, ticket conversion behind a flag (OFF), design polish done. Production is on LIVE Duffel keys.
+2026-12-03 (later), Claude Code:
+- `admin-dashboard` MERGED with Liam's OK (b70215b). /admin now opens /admin/overview: tiles,
+  weekly pace vs target, funnel (visitors > route > search > details > pay > paid), last 20 orders,
+  sources (first-touch cookie `pg_ft`, 90 days, stored on each order), health (cron + webhook
+  heartbeats), guides table. Env: POSTHOG_PERSONAL_API_KEY (LIAM TO ADD in Vercel: PostHog avatar >
+  Settings > Personal API keys, project 531706 only, scope Query: Read), WEEKLY_TARGET (default 50).
+  Suggest one privacy-policy line about the `pg_ft` first-visit cookie.
+- `ui-polish` branch: all 21 items built, tests 280/280, pushed (latest e9fff78), preview
+  peregrin-demo-git-ui-polish-peregrin.vercel.app checked on iPhone + desktop. NOT MERGED: waiting
+  for Liam's OK. Extras found in review: privacy page no longer repeats its title in the card;
+  ordinary guides now carry "By Liam, founder of Peregrin"; desktop comparison table prices wrap.
+  Mobile homepage 5,926px -> 5,417px. Banned-string audit 0 on 17 URLs.
+- Still Liam: press SEND at /admin/waitlist-email; add a USD bank account in Stripe.
+
+2026-12-03, Claude Code: Prompt A `fixes-and-passengers` MERGED to main (f46e538) under Liam's
+pre-approval (tests 269/269; banned-string audit on the preview 0 on all 17 URLs). LIVE, verified:
+/api/pricing has extra_one_way 7.99 / extra_return 14.99, homepage shows the new refund promise,
+/, /es, /faq, /nomad-pass 200, /admin 401. Prompt B (admin-dashboard) NOT STARTED: Liam said wait.
+- Waitlist: legacy 22-28 Nov signups now count (no list tag, legacy audience, or source
+  homepage/checkout/sample-reservation; unsubscribed never). /admin/waitlist-email shows the
+  recipient count + first 3 masked emails before SEND. NOT SENT: Liam presses it.
+- Up to 9 travellers, one Avionward order (passengers[]). Prices: one-way 14.99 + 7.99 per extra,
+  return 19.99 + 14.99 per extra (server recomputes; browser total mismatch -> 409 with real total).
+  Credits: one-way 1 + 0.5/extra, return 1.5/passenger. Extra travellers stored in metadata `pax`
+  ("FIRST|LAST|m;..."), count in `travellers`. All names on admin, emails, our PDF (9 fit on 1 page).
+- Copy (EN/ES/RU/HI): date hint, "Need the onward flight date sooner?", refund promise "Full refund
+  if we can't issue it", ready email labels both PDFs, opt-in moved under the pay button.
+- Codes: no Stripe code box. ?code=REDDIT / ?code=NOMADS = US$2 off once (coupon
+  peregrin-usd2-off). Created in LIVE Stripe 3 Dec by two unpaid checkout starts (expire in 1h).
+  Code stored on the order (metadata `code`) and on PostHog events.
+- Safety net: each authorised /api/cron/avionward hit recorded on Stripe customer
+  safety-net@peregrin.travel (metadata only, never charged); /admin/orders shows "last ran X min ago
+  (cron-job.org)". GitHub workflow schedule removed (manual dispatch kept).
+- Nomad Pass: footer + guide link removed, page noindex, out of sitemap.
+- Adaptive Pricing NOT fixable in code: Stripe account is AU, settles in AUD only; Adaptive Pricing
+  only converts prices in a settlement currency. Proven in test mode: USD price shows $14.99 to AU
+  and UK test customers; AUD price shows UK £12.21. Fix: add a USD bank account in Stripe
+  (Settings > Bank accounts and currencies) so USD becomes a settlement currency. No code change.
+- Branch `price-lines` MERGED with Liam's OK (6ff4b99), LIVE and verified on production: homepage
+  price line, "Payments secured by Stripe" line and the FAQ airfare/refund answers now give the
+  extra-traveller prices (EN/ES/RU/HI); fixes the Hindi "Can I add more travellers?" FAQ, which had
+  shipped in Russian in f46e538. Tests 270/270; preview audit 0 on 17 URLs.
+  Preview: https://peregrin-demo-git-price-lines-peregrin.vercel.app
+- Waitlist email p2 still says "pay US$14.99 (US$19.99 return)" (true for one traveller).
+
+2026-12-01, Claude Code: `avionward-api` (incl. manual-fulfilment) MERGED to main with Liam's OK
+and LIVE (`0d57c52`). Production has no FULFILMENT_MODE, so it is PAUSED: verified live
+/api/pricing fulfilment_mode "paused", homepage waitlist shown, original (non-Avionward) copy,
+/api/hold 503 hold_unavailable, /api/avionward-order and /api/manual-order 404, no console
+errors; /, /es, /faq, /blog, guides, /sample-reservation (+PDF), /llms.txt all 200;
+/admin/login 200 (ADMIN_PASSWORD is set). The branch notes below describe what is now on main.
+`sample-reservation-fix` MERGED + live (d6f357f): rolling sample dates, Avionward no-ticket text.
+PRODUCTION IS NOW IN AVIONWARD MODE (Liam switched it on). First live order AV-464936: no webhook
+arrived; completed only when Liam pressed Re-check (22:10 local).
+2026-12-02: `customer-email-privacy` MERGED + live (810c914), privacy line verified on production.
+Branch `checkout-conversion` (7714b5e), PREVIEW READY, NOT MERGED, waiting for Liam's OK.
+Git email for site/ is now lc@peregrin.travel (repo config); Vercel blocked commits authored as
+liamconroy@Liams-MacBook-Pro.local. Branch commits were re-authored and force-pushed.
+Also on the branch: llms.txt rewritten for the live product; paused call-out + /#home-waitlist
+link removed from the dummy-ticket and is-it-legal guides (EN+ES); paused error text blanked in
+live HTML; Avionward order placed only when Stripe payment_status is "paid" and the PI succeeded
+(+ checkout.session.async_payment_succeeded). Full grep list: reports/paused-waitlist-grep-2026-12-02.md.
+Liam to subscribe the Stripe webhook to checkout.session.async_payment_succeeded too.
+2026-12-02 NIGHT (Claude Code, Liam asleep, pre-approved conditional merge + send):
+- Preview checks on clean-live 59329c7, ALL PASSED: (1) npm test 265/265; (2) banned-string audit on
+  the preview = 0 on all 17 URLs (code included); (3) /, /es, /faq 200 with new copy; checkout start
+  200 with a sandbox Stripe URL; /admin/orders 401 = sign-in form (the list itself verified rendering
+  locally with clean-live code and the local test password).
+- MERGED clean-live -> main as 739393c (tests 265/265 on main), pushed, production live in ~20s.
+- IndexNow: key file https://www.peregrin.travel/6e0a7ce4da22891d3bddbe1dda326b12.txt live; ping
+  (scripts/indexnow.mjs) -> 202 Accepted for 14 URLs.
+- Production checks, ALL PASSED: GPTBot audit 0 banned strings on all 17 URLs; /, /es, /faq 200 with
+  new copy; checkout start 200 with a LIVE Stripe URL (unpaid test session, expires in 1h, no email);
+  /admin/orders 401 sign-in form.
+- WAITLIST "WE'RE BACK" EMAIL: NOT SENT. Sending needs the production admin sign-in, there was no
+  session in the browser pane, and Claude doesn't enter passwords. To send: sign in at
+  https://www.peregrin.travel/admin/waitlist-email, check the 4 previews (new copy, no discount),
+  type SEND, press "Send to waitlist". It's send-once per contact (back_sent marker), so a second
+  press won't repeat it.
+- Bing URL Submission top 10: /, /faq, /blog/dummy-ticket-visa-application,
+  /blog/best-onward-ticket-services-2026, /blog/peregrin-vs-onwardticket,
+  /blog/is-a-flight-reservation-for-a-visa-legal, /sample-reservation, /es, /blog,
+  /blog/visa-requirements-by-country (all https://www.peregrin.travel).
+- Open for Liam: homepage "Verifiable, or your money back / if it doesn't verify" guarantee vs
+  facts (refund only if we can't issue); Nomad Pass page still a waitlist for a second product;
+  competitor cells marked unsure in reports/clean-live-audit-2026-12-02.md notes; Stripe webhook
+  events checkout.session.expired + async_payment_succeeded; GitHub Actions still never run.
+Earlier: checkout-conversion MERGED + live (b4786b8). clean-live details: audit
+reports/clean-live-audit-2026-12-02.md; competitor facts re-checked on their sites 2 Dec. Was: QUEUED (Liam, 2 Dec): branch `clean-live` from main AFTER checkout-conversion is merged: one live
+product everywhere (banned-strings audit, FAQ/JSON-LD, 1 passenger, waitlist "we're back" email
+rewrite for avionward, Organization/Product schema, robots.txt AI bots, /hotels 302, comparison
+pages facts + byline, privacy Duffel -> partner agency, IndexNow after merge). Production audit
+BEFORE saved: reports/clean-live-audit-before-2026-12-02.md. Nothing built yet.
+Verified locally (avionward + mock + Stripe sandbox, mobile): onward date field (native picker,
+min +10, default +21, hint), reassurance + logos, opt-in reminder, Stripe Checkout (new name,
+description, Apple Pay shown, 60-min expiry, recovery on), reminder sent once only to opt-ins,
+no Duffel/deadline/demo strings in served /, /es, /faq. Terms checkbox is OFF until Liam writes
+TERMS.md, sets the URL in Stripe Dashboard and sets CHECKOUT_TERMS_CONSENT=on. Stripe webhook
+endpoint must also subscribe to checkout.session.expired (poller covers it otherwise).
+customer_email to Avionward was already the checkout email; now guarded (invalid or
+*peregrin.travel -> not placed, needs_attention, Liam alerted) and tested. Privacy policy line
+about the partner travel agency added, last updated 2 Dec 2026.
+`avionward-reliability` MERGED + live (ba2bd33, 2026-12-01 ~11:30 UTC). Verified on production:
+webhook GET says secret_configured true; unsigned POST logged as "avionward webhook 401
+missing_signature_header"; cron 401 without auth; pages 200. GitHub Actions STILL 0 runs at 11:35
+UTC (55 min after the workflow reached main): Liam to check repo Settings -> Actions and press
+Run workflow; external 5-min scheduler recommended. What was on the branch:
+- Webhook: secret/key trimmed; every webhook outcome logged with a reason (rejections were silent,
+  which is why Vercel Logs showed nothing); GET /api/webhooks/avionward shows secret_configured.
+  Production URL itself is reachable (www: our 401; apex 308 -> www). Firewall: no webhook
+  requests challenged. Avionward docs: 8 retries, then failed deliveries appear in the wallet.
+- Poller: GitHub Actions has NEVER run (0 runs, 44 min after it reached main). Workflow now
+  */5 and fails loudly; /admin/orders shows last run. Customer confirmation page re-checks its
+  order every 30s. Recommend an external 5-min scheduler (cron-job.org) or Vercel Pro.
+- 12h refund re-checks Avionward first; never refunds a ready order (tested against the mock).
+To switch Avionward on later: FULFILMENT_MODE=avionward in Production, AVIONWARD_API_KEY,
+AVIONWARD_WEBHOOK_SECRET + webhook URL https://www.peregrin.travel/api/webhooks/avionward,
+top up credits (0), and the waitlist "we're back" email (still NOT sent).
+
+Earlier, 2026-11-29, Claude Code. `newsletter-hotels` MERGED to main with Liam's OK and LIVE
+(`f23f65c`); verified on production (hotel redirects, API 404, no tab/sitemap/guide hotel links,
+signup script + guide block, State Dept quote, unsubscribe guard).
+- Newsletter "Travel tips and Peregrin updates" in every footer + end of every guide; one Resend
+  contact per email with properties list/source/language (waitlist and newsletter share it).
+  Verified on preview: signup -> confirmation arrived in lc@peregrin.travel -> unsubscribe link
+  worked; re-signup updates instead of duplicating; newsletter_signup {source, language} fires
+  (PostHog itself is production-only, so previews send nothing).
+- Hotels hidden unless HOTELS_ENABLED=true (redirects, API 404, tab/sitemap/guide links removed;
+  LiteAPI code untouched). Homepage waitlist box moved below the fold (it sat under Search on the
+  live site since 22 Nov; likely cause of the search/pick drop). Legal page quotes State Dept.
+- TODO Liam: set ADMIN_PASSWORD in Vercel (Preview + Production) for /admin/signups.csv.
+- MANUAL FULFILMENT on branch `manual-fulfilment` (commits a4c5355 + fdf9f38), PREVIEW ONLY, NOT
+  MERGED: https://peregrin-demo-git-manual-fulfilment-peregrin.vercel.app. FULFILMENT_MODE
+  paused|manual|api (default paused, verified on preview: no Duffel call, waitlist). Orders live on
+  Stripe PaymentIntents (metadata purpose manual_hold); /admin/orders, fulfil form + PDF preview,
+  refund, 6h alert / 12h auto-refund (GitHub Actions every 30 min + daily Vercel cron; Vercel
+  Hobby rejects sub-daily crons), 07:00 Bangkok digest, /admin/waitlist-email (built, NOT sent).
+  Tested locally in Stripe sandbox: order paid -> confirmation page -> admin list/detail -> PDF
+  preview -> 13h auto-refund succeeded. Not yet tested: emails + fulfil on preview (needs Preview
+  env vars). Liam to set: FULFILMENT_MODE=manual (PREVIEW ONLY), ADMIN_PASSWORD (Preview +
+  Production), CRON_SECRET (Production + GitHub repo secret). LAUNCH20 is test-mode only.
+  Full manual test PARKED by Liam (2026-11-30) until he adds the Vercel settings.
+- AVIONWARD on branch `avionward-api` (based on manual-fulfilment, commit d7b4248), PREVIEW
+  ONLY, NOT MERGED: https://peregrin-demo-git-avionward-api-peregrin.vercel.app.
+  FULFILMENT_MODE=avionward (default still paused). Route+date checkout with 10-day rule;
+  Idempotency-Key peregrin-<payment id>; signed webhook (verified, deduped); balance safety;
+  poller (GitHub Actions every 10 min). Mocked locally end to end: ready (fulfilled, both PDFs
+  emailed), review (needs attention), failed (refunded, repeat event no double refund), short
+  credits (awaiting credits, then placed by poller). Avionward's order data has NO flight
+  number/airline/operator, so our PDF shows route/dates/reference/validity and attaches theirs.
+  PDF storage = archive email to lc@peregrin.travel (no file storage; Vercel Blob recommended).
+  2026-12-01 (Claude Code), latest commit 6a8750b:
+  - LIVE CUBA TEST PASSED on preview: HAV>MEX 2026-12-15, Stripe sandbox $14.99 -> Avionward
+    AV-383125 (1 credit). Idempotency re-send: 200, same order, idempotent_replay true, no 2nd
+    order. Avionward cancelled it -> Re-check -> refunded on our side. Credit balance now 0.
+    Not tested live: webhook signature (no secret on Preview; unit-tested), customer emails.
+  - Admin sign-in is now a password form (/admin/login), 12h httpOnly Secure session cookie,
+    same ADMIN_PASSWORD; CSV export uses it; Basic auth still works for scripts.
+  - Avionward wording is "within minutes", valid 72 hours, everywhere incl. Help/FAQ (4 langs).
+    Poller re-checks placed orders after 5 min (was 20). Safety net unchanged: 2h alert, 12h
+    refund unless in manual review.
+  - No "pay the fare and fly" promises in avionward mode (commits 236712d, 685fcce): homepage
+    (4 langs, server-rendered), Help/FAQ incl. "Is this legal?" (no Duffel) and "What if I want
+    to fly?" (buy a ticket elsewhere), all EN/ES guides (clause dropped at render time), PDF,
+    llms.txt (moved to content/ so Vercel doesn't bypass the route). Other modes unchanged.
+  - Help page in avionward mode (f66f122): steps "Enter your route and date" (10+ days, partner
+    agency picks the flight) and "Hold a real reservation" (partner agency, held 72h); step 3
+    unchanged as Liam asked. Price box "US$14.99 one-way, US$19.99 return". 4 languages.
+  - 4337a4c: Help step 3 "Get your document by email" (avionward, 4 langs).
+  - fba2faf: Avianca is detected from the text of Avionward's PDF (their order data has no
+    airline) and shown ONLY to Liam: admin order page "airline: Avianca / not Avianca / couldn't
+    read", plus a line in the archive email. Customers get no Avianca note (Liam's call, 1 Dec).
+    NOT yet tested on a real Avionward PDF (no ready order so far).
+  - Before production: top up Avionward credits (0).
+    At merge: AVIONWARD_WEBHOOK_SECRET + webhook URL www.peregrin.travel/api/webhooks/avionward.
+
+Earlier 2026-11-23, Claude Code. GROWTH FIXES live (`ad86704`, `d110d19`):
+- LAUNCH WAITLIST. The dead end: on production Duffel refuses live hold orders (403), so a buyer
+  who picks a flight and presses "Hold this reservation" got "Reservations are briefly paused...
+  check back soon" and nothing else. Now that spot shows the waitlist form (email, optional travel
+  date, route prefilled). Compact form also on the homepage (under the price line) and
+  /sample-reservation. Signups -> Resend audience "Peregrin launch waitlist" (found or created by
+  name; set RESEND_WAITLIST_AUDIENCE_ID to pin it) + server PostHog event waitlist_signup_stored
+  (route, date). Confirmation email from send.peregrin.travel with signed unsubscribe link
+  (/waitlist/unsubscribe). Client event waitlist_signup (source, route, language). EN/ES/RU/HI.
+  Verified live: API stored + emailed (to Resend's test inbox delivered@resend.dev), homepage form
+  + PostHog event. Delivery not seen in Resend's dashboard (not signed in).
+- STRIPE LAUNCH CODE: LAUNCH20, 20% off once, INACTIVE, coupon cQS6YGL6, promo
+  promo_1UeaD7GsWjOCubRAPS9FGHur. Created in TEST MODE (only key on the Mac is sk_test); recreate
+  in live mode when Stripe goes live. List NOT emailed.
+- SEARCH: new titles/metas/H1s for homepage, dummy-ticket, Turkey, onward-ticket meaning,
+  Philippines, Panama, Mexico, Peregrin vs OnwardTicket (before/after in the session report).
+  Direct answers at the top of each, Panama airlines section, new FAQ entries; dummy-ticket guide
+  gained "which embassies ask" (UK correction: GOV.UK says flight bookings are low-value evidence)
+  and "what not to buy". Homepage EN only: ES/RU/HI homepage copy is native-verified, untouched.
+- AI ASSISTANTS: robots.txt allows all; every AI crawler UA gets a full 200 page with real HTML;
+  no commits at all between 9 Aug and 22 Nov, so the 11 Oct ChatGPT drop was not a site change.
+  Vercel firewall/bot settings not checked (dashboard). Added /llms.txt, homepage Product schema,
+  and /blog/is-a-flight-reservation-for-a-visa-legal (EN + ES) with official sources.
+  US State Department wording NOT quoted (page behind a bot check): Liam to check
+  travel.state.gov visitor page and add the line if wanted.
+- Sitemap now 80 URLs. 210 tests pass. Bug fixed: hold_failed logged "[object Object]".
+
+Earlier 2026-11-22 (night), Claude Code. GUIDE AFFILIATE PASS live (`1d809a3`, fix `02ea902`):
+- 60 guides (45 EN, 15 ES) changed; the 2 comparison pages have no affiliate links. Max 3
+  affiliate brands per guide: SafetyWing (kept), Airalo eSIM to the destination's own Airalo page
+  (added; every country page checked to exist), things to do (GetYourGuide kept; Klook replaces it
+  in East/SE Asia guides). Hotel mentions now link to Peregrin /hotels (/es/hotels in ES). EKTA
+  removed (not connected), Agoda slot removed, Saily alternate dropped. Table:
+  automation/GUIDE_AFFILIATE_LINKS_2026-11-22.md.
+- NOT added this round (would break the 3-brand cap without removing SafetyWing or GYG): Welcome
+  Pickups/Kiwitaxi transfers, Localrent for island/road-trip guides. Liam to decide what to swap.
+- No RU or HI guides exist (only EN + 15 ES), so there was nothing to translate into RU/HI.
+- affiliate_click now sends partner, guide slug and language. Verified live on Japan (EN), Mexico
+  (EN), Vietnam (ES): Drive rewrote every Airalo and Klook link (tp-em.com, trs=555961; Airalo
+  campaign 541, Klook 137); SafetyWing and GetYourGuide keep their own tracking; events reached
+  PostHog. Drive converted every Travelpayouts link it was given.
+- INCIDENT: `1d809a3` put a regex in the analytics shim template string; the escaping broke the
+  shim and window.peregrinTrack was undefined on every page for about 10 minutes until `02ea902`.
+  Product events (search, offer, checkout, affiliate) from that window are missing in PostHog;
+  PostHog's own pageviews were unaffected. A test now compiles the rendered shim.
+
+Earlier 2026-11-22 (late), Claude Code. ON-SITE HOTEL BOOKING via LiteAPI, SANDBOX, live on
+the site (`3e8eebf`). The Trip.com redirect is gone. DO NOT switch to production keys until Liam
+says so.
+- Flow: /hotels (+es/ru/hi) place autocomplete -> rates -> "Free cancellation only" toggle (on by
+  default) -> guest details -> prebook -> LiteAPI payment SDK (guest pays Nuitee; Peregrin never
+  sees cards) -> /hotels/complete books -> signed confirmation page /hotels/booking/:id?t=... with
+  PDF ("Hotel booking confirmation") and self-serve cancel page. Confirmation email via Resend with
+  the PDF. No database: LiteAPI is the store; links are HMAC-signed.
+- Files: site/liteapi.js (client, normalisers, signing, HOTEL_MARGIN_PCT default 8),
+  hotel-booking.js (API + routes + email), hotels.js (pages), hotels-copy.js (EN/ES/RU/HI copy),
+  hotel-pdf.js. Sandbox vs live follows the LITEAPI_KEY prefix (sand_ vs prod_). Offers priced
+  under LiteAPI's suggested selling price are never shown.
+- Verified on localhost with test card 4242 (Claude can't enter cards on the live domain): EN
+  refundable booked + cancelled (full refund 473.92, paymentStatus "refunded"); ES non-refundable
+  booked (no cancel link, cancel page refuses); RU and HI refundable booked + cancelled. Verified
+  on production: sandbox mode, search, toggle, rate select, prebook, payment form renders; events
+  through hotel_checkout_started reach PostHog. 200 tests pass.
+- NOT verified live: confirmation email (no Resend key locally; unit-tested), the
+  hotel_booking_confirmed event in PostHog, and a full payment on the live domain. Liam: do one
+  sandbox booking on www.peregrin.travel/hotels with card 4242 4242 4242 4242, 12/30, 123.
+- LiteAPI findings: Nuitee is merchant of record under the payment SDK; cancel refunds the
+  guest's payment (sandbox showed refundType "full"). Commission is earned only after the guest
+  checks out, paid weekly. Sandbox bookings also show a "processingFee" (18.95 on a 473.92
+  booking, vs 35.10 commission): ask Nuitee who bears it. Go-live = add a credit card in
+  connect.nuitee.com to unlock the prod key; free within a 5000:1 search-to-book ratio; places
+  autocomplete costs $0.01 per request. Flights API exists (/flights/rates, prebooks, bookings)
+  but has no documented book-now-ticket-later hold; not built.
+- Open: guestNationality is fixed to US (affects some prices); the payment form itself is
+  English-only; ES/RU/HI hotel copy needs native review; set HOTEL_LINK_SECRET in Vercel BEFORE
+  go-live (otherwise links are signed with a secret derived from the key, and swapping to the prod
+  key would break every emailed link).
+
+Earlier 2026-11-22, Claude Code. Hotels, date fix and checkout tracking LIVE (`97d3145`):
+- /hotels, /es/hotels, /ru/hotels, /hi/hotels: free-cancellation hotels via Trip.com. Form
+  (city, dates, guests) opens a prefilled Trip.com search in a new tab, plain trip.com URL (no
+  affiliate params; Travelpayouts Drive converts it once the Trip.com program is approved).
+  Trip.com only prefills from its own numeric cityId (a city name in the URL is ignored), so the
+  city list is curated: London, Paris, Rome, Madrid, Barcelona, Lisbon, Amsterdam, Dubai,
+  Istanbul, Bangkok, each verified by a real Trip.com search. "Another city" opens
+  trip.com/hotels/. Unique title/meta per language, self-canonical, hreflang, all four in the
+  sitemap. Events: hotel_search_submitted (city, nights, guests, language) and affiliate_click
+  (trip.com added to the affiliate host list; event now also carries partner).
+- Homepage: second tab "Hotels with free cancellation" links to the localised /hotels. The old
+  in-house Duffel Stays flow (markup, JS, i18n, /api/stays routes, ENABLE_ACCOMMODATION flag) was
+  REMOVED, not just hidden: it booked rooms in Peregrin's name. /api/stays/* now 404s.
+- Default departure = today + 7 in the visitor's timezone (was hardcoded 15 Aug 2026, which made
+  the default search fail). Past dates were already disabled in the calendar. Homepage sample
+  reservation dates now roll (issued today, valid 3 days, flights +14 / +42 days).
+- Checkout funnel: checkout_started now fires when the traveller-details form opens after
+  offer_selected (it used to fire on pay-button press; begin_checkout alias moves with it);
+  pay buttons fire payment_clicked {purpose: hold_fee | fare | ticket_conversion}; failed
+  /api/hold fires hold_failed {error_message, status, supplier: "duffel", airline}.
+- Verified on production: all four /hotels pages 200 with correct tags; homepage tabs localised;
+  default BKK-SIN search returns offers; offer_selected, checkout_started, begin_checkout reach
+  PostHog; hotel_search_submitted + affiliate_click fire with the right properties; Trip.com link
+  opens Lisbon with dates and 2 adults prefilled. 191 tests pass.
+NEXT / OPEN:
+- RU and HI copy on /hotels is first-pass translation, NOT native-speaker verified (ES is also
+  unreviewed). Worth the same review the homepage packs got.
+- payment_clicked and hold_failed are covered by tests but not yet seen live (needs a real hold
+  or a failing one). Check the PostHog live events after the next real checkout.
+- offer_selected/checkout_started arrive without the airline property: offer.owner is not in the
+  search payload. Pre-existing, harmless.
+- /sample-reservation page and its PDF still show 15 Aug 2026 dates (only the homepage card was
+  in scope).
+- Free-cancellation is not pre-filtered on Trip.com (its filter ID isn't exposed in a stable
+  URL); the tips list tells visitors to tick it.
+- Add more Trip.com cities if hotel_search_submitted shows lots of city "other".
+
+Earlier: 2026-08-09 (evening), Claude Code — five-guides batch PUBLISHED (`b992342` +
+`4ab70b9`): NZ, Fiji, Maldives, USA, UK live with heroes; sitemap 74, EN guides 47, hub 38
+destinations (Oceania region added; the USA guide replaced the US anchor row), checker 38
+destinations with USA joined to its real guide and the UK's honest no-hard-rule framing; seven
+existing guides interlink the new five; checker _todo resolved. ALSO: PostHog internal-user flag
+(?internal=1 once per device sets $internal_or_test_user, persisted in localStorage) — verification
+caught that setPersonProperties is absent from the pre-load stub, so the property is applied in
+the init loaded callback; verified live on production (property set automatically on load).
+GSC MANUAL STEP for Liam: request indexing for the five new URLs (listed in the report).
+187 tests pass.
+
+Earlier: four-part pass live (`54e596f`): hub badge legend
++ tooltips; /onward-ticket-checker (34 destinations, tiers from our guides, uncertain passports
+defaulted, sitemap 69, checker_used events, linked from hub/homepage/guides); traveller reports on
+EN country guides (data/traveller-reports.json seeded empty, /api/traveller-report on the waitlist
+pattern, editorial publish loop); localized guide links on /es /ru /hi (popular card localized,
+strip resolves localized guide URLs, EN-marker + shared footnote; ROOT CAUSE fixed: listArticles
+fell back to the EN directory for unknown langs, making /ru links 404 into /ru/blog). BLOCKED
+carried forward: the five-guides batch (NZ, Fiji, Maldives, USA, UK) never landed in the repo (no
+files anywhere; searched); recorded as _todo in data/checker.json, hub stays 34. The homepage
+"Check your route and passport" see-all link + checker page are EN-copy (embassy_checker_link key
+reuses EN text on es/ru/hi pending the localization batch). 186 tests pass.
+
+Earlier: PostHog ingest reverse proxy live (`74ed769` + `7d96dde`):
+browser events now flow through www.peregrin.travel/ingest (vercel.json rewrites primary, per
+PostHog's Vercel guide, PLUS an Express streaming fallback registered before express.json — live
+verification caught that the rewrites miss trailing-slash URLs and posthog-js posts to /i/v0/e/
+WITH the slash). Verified in-browser on production: every posthog-js request (array.js, config,
+surveys, web-vitals, capture POST) goes via /ingest with 200s, ZERO requests to posthog.com
+domains, captures answered {"status":"Ok"}. Also caught + fixed a would-be production crash:
+SITE_ORIGIN was defined after the PostHog tag template that now interpolates it (TDZ on cold start
+with a key set, masked locally). Plausible remained deleted (6 Aug, 303396d) — re-verified zero
+refs in shipped code and built pages. 182 tests pass.
+
+Earlier: 2026-08-06 (evening) — four-change pass (`41d9374`): embassy quotes
+localized on /es /ru /hi with the verified 6-Aug translations + translation footnote; the old
+flag-chip row replaced by the ranked 10-country strip (each chip to its own guide; /es links the
+four guides that exist in Spanish: costa-rica/peru/colombia/mexico — the brief's "only Brazil"
+premise was wrong, Brazil has no ES guide); /nomad-pass waitlist live (sitemap now 68, no
+database: signups are server-side PostHog events nomad_pass_waitlist_signup + Resend note to
+lc@peregrin.travel, per-IP rate limit; live probe accepted 200); "Book this route for real"
+Aviasales exit on the reservation confirmation (plain brand URL prefilled from the order's route
++ date, 4 langs, disclosure line; delivery email links back to the on-site page). VERIFIED LIVE:
+Drive rewrites inserted aviasales links to tp-em.com with marker 555961 and affiliate_click fires
+with domain aviasales.com. 180 tests pass. NOTE: the button's RU/HI/ES disclosure microcopy is
+new, not native-verified. Earlier same day: analytics pass (`e6da39a`): PostHog was already
+firing on live (captures 200; the "nothing fires" report was stale or adblocked). Added: pageleave
+capture, localStorage persistence (still cookieless), Vercel Web Analytics snippet (404s until the
+dashboard toggle is enabled — LIAM ACTION), affiliate_click with destination domain (Drive links
+resolve u= to the real brand), begin_checkout/purchase aliases + fare-button checkout_started.
+Verified live: /i/v0/e/ captures return 200 on / and on a guide. Then Plausible was REMOVED
+entirely (`303396d`, per Liam): config, tag, shim forwarding, dead ANALYTICS_ON const, and its
+tests; a new test bars any plausible reference from returning. PostHog + Vercel Web Analytics are
+the only analytics. Verified live post-removal: 0 plausible refs on all page types, shim still
+capturing (200). The PLAUSIBLE_DOMAIN action is dropped; the Vercel Analytics dashboard toggle
+remains the one LIAM ACTION. 178 tests pass.
+
+Earlier same day: RU + HI marked native-speaker verified (6 Aug) and the
+Organization JSON-LD localised on /es /ru /hi (`75999e4`). Both locales were ALREADY fully live
+from the 30 Jul pass (routes, lang attrs, hreflang, sitemap, switcher), so the brief's "restore
+from git history" premise didn't apply: nothing was reverted, no copy touched. Sitemap count stays
+67 (it already included /ru and /hi; the briefed 67→69 was based on them being absent). Verified
+live: /ru /hi 200 with correct lang, localised Org JSON-LD, switcher navigates to /ru in-browser.
+175 tests pass (new: localised JSON-LD description, reviewed flags).
+
+## Done — 2026-07-30, Claude Code: seven-job SEO pass
+
+**Job 1 (`1aa28a8`).** The 30 Jul Cowork batch (found in cowork-drafts/blog-en/, not the briefed
+publish-batch/ path) published: 10 country guides (argentina, chile, laos, egypt, taiwan, ecuador,
+panama, guatemala, south-africa, jordan) + proof-of-accommodation-for-visa pillar. Heroes sourced
+from Unsplash via the browser (1600x800 entropy crop, credited in CREDITS.md), front-matter
+normalised, 3 em dashes edited out, 11 SEO map entries, SEO_TARGET_MAP.md synced. Verified live:
+plain /blog lists 42, all 11 URLs 200, sitemap 67 URLs, 0 broken internal links across all 42.
+CDN: per-deployment edge cache invalidated on deploy (fresh content on plain URLs ~15s after push).
+
+**Job 2 (`61e675b`).** Homepage was already single-H1 (the briefed "three H1s" was stale). Applied
+the exact specified title (66 chars, "| Peregrin" suffix; homepage-only exception to the map's
+60-char rule, documented) and 143-char meta. Verified live.
+
+**Job 3 (no changes needed, verified live).** /es /ru /hi routes, per-route html lang, reciprocal
+5-tag hreflang clusters incl. self + x-default, EN/ES guide pairs reciprocal, all language URLs in
+sitemap, and the switcher genuinely navigates (browser-tested: selecting ES lands on /es).
+
+**Job 4 (no changes needed, validated).** Org+WebSite on home; Article+BreadcrumbList+FAQPage on
+guides. Rich-results-style field validation on home + argentina + dummy-ticket + /es japan: every
+block parses, all required fields present, FAQPage carries the real 5 Qs.
+
+**Job 5 (`d27628a`).** Chip rule complete: own guide > Schengen pillar > hub anchor, never plain
+/blog. Hub now renders unlinked anchored rows for US and Canada (summaries within what our pages
+already document); countryRouteMap falls back to hub anchors; every hub row has an anchor id.
+Live audit: 13 homepage chips all specific (10 Schengen guide, India+ its guide, US/CA hub
+anchors); 34 hub rows; comparison pages and footer carry no flags; 0 chips at plain /blog.
+
+**Job 6 (`8fed76d`).** EKTA added to flight-itinerary + return-flight guides (own paragraph/bullet,
+never with SafetyWing), completing the allowed-context list with the two Schengen pillars. Drive
+re-verified live on the new page: SafetyWing referenceID untouched, EKTA rewritten to
+tp-em.com…trs=555961. New guides shipped with inline FTC disclosures (verified).
+
+**Job 7 (`4d17503`).** /seo-status.json live with Cache-Control: no-store, built from the shared
+sitemapUrls() list (extracted so /sitemap.xml and the status can never disagree). Live values:
+67 sitemap URLs (= crawled count), 42 EN / 15 ES guides, 2 comparisons, hub live, robots allows
+crawl + references sitemap, last_deploy = commit SHA. New integration test boots the real server
+and asserts the reported count equals the emitted <url> entries.
+
+## Done — 2026-07-29, Claude Code: four-job pass (design + guides + affiliates)
+
+**Job 0 + 1 — design handoffs (`4b41cb0`).** Unzipped the 9 .dc.html files into design-exports/.
+Implemented: Trust Band in the homepage pricing area (3 real-number claims + verify strip + Stripe
+line, EN/ES/RU/HI); Comparison template applied to both comparison guides (roundup table + vs cards
+from one data object, "That's us" tag, 27-Jul facts, "Not stated" for unknowns); Visa Hub at
+/blog/visa-requirements-by-country (rows derived from our own guides, client search + region
+filter, CollectionPage/ItemList schema, joins the search registry; homepage embassy cards + flag
+chips now route to a country's guide when it exists via a data-country map that self-updates on
+publish); Sample Showcase replacing the old modal (annotated specimen, 4 verify callouts); FAQ
+accordion (native <details>, first open, deep links open their item). Itinerary PDF: added the
+"Held reservation" header disclosure tag + a specimen path — new /sample-reservation/document.pdf
+renders the SAMPLE through the real generator with a PEREGRIN watermark (opts.specimen); customer
+PDFs stay clean. Specimen carrier is Thai Airways. Homepage Chrome / SEO Template v2 / Conversion
+Sections were already live from the evolution pass; verified present.
+
+**Job 2 — cache audit (`8fd033c`). Guides SKIPPED.** All 56 sitemap URLs return 200 on fresh
+no-cache fetches. Invalidation is systematic: in-process page cache keyed on a content signature
+(every guide's mtime + index.html mtime); each Vercel deploy gets a per-deployment CDN cache, so a
+deploy always serves fresh HTML (observed ~15s after every push). Fixed one gap found while
+auditing: the CDN-cache middleware was GET-only, so HEAD probes fell through to the platform
+default — now covers HEAD too. Real GET requests are edge-cached (x-vercel-cache HIT, age growing).
+**The 11 country guides (argentina, laos, egypt, taiwan, ecuador, panama, guatemala, chile,
+south-africa, jordan, proof-of-accommodation) were NOT published: their drafts do not exist
+anywhere in the repo or cowork-drafts/ (which holds only already-published guides). Did not
+fabricate country visa content — that violates the "verified against official sources" rule and is
+Cowork's content deliverable. Ready to publish the moment the drafts land locally.**
+
+**Job 3 — affiliate pass (`8e2294c`), Drive-rewrite VERIFIED LIVE.** Airalo reversal: AIRALO_LINK
+now points at plain airalo.com and Drive converts it. EKTA (ektatraveling.com) added at both
+Schengen guides as the visa-compliant certificate, in its own paragraph (never with SafetyWing).
+Saily added beside Airalo where data options are discussed. SafetyWing gap closed: the PEREGRIN
+reward line was missing from 4 guides (vietnam + dummy-ticket, EN & ES) — added, so all 44 carry
+the full bonus. GetYourGuide: 22 guides already had a partner_id=LB0806U link; added city-relevant
+ones (Bangkok/Bali/Manila/Hanoi) to the 4 destination guides that lacked one; comparison/visa-
+process guides left without rather than forced. Booking.com stays a placeholder. New EKTA_LINK/
+SAILY_LINK slots; airalo/ekta/saily/getyourguide added to AFFILIATE_HOSTS (rel=sponsored + trigger
+disclosure). **Live Drive test (loaded the pages, let tp-em.com run): airalo/ekta/saily get
+rewritten to tp-em.com/re?…trs=555961 (our marker); SafetyWing keeps referenceID=26568658 and
+GetYourGuide keeps partner_id=LB0806U, both untouched. So Drive only converts plain brand links and
+leaves our direct-tracking links alone — no dashboard exclusion needed.** DRIVE_EXCLUSIONS is kept
+in blog.js as a documented safety note.
+
+## Done — 2026-07-28, Claude Code: guide/country search (`33a30e1`)
+
+Search box at the top of /blog and /es/blog and in the blog header on every guide page. Filters a
+JSON registry of published guides embedded at render time (own language section only, so no
+unpublished/wrong-language results possible); live-filters the index cards and shows a dropdown of
+matching guide links. Case- and diacritic-insensitive. EN/ES live; RU/HI strings shipped for when
+those sections exist. Verified on production: EN registry 31 entries, ES 15 (all /es/blog), typing
+"japan" filters 31 cards to 1 and links the Japan guide, "mexico" matches México. 169 tests pass.
+
+## Done — 2026-07-28, Claude Code: Travelpayouts Drive script (`2d7e0f3`, `a2b3592`)
+
+Marker 555961, attributes verbatim, injected via the shared head-tag list so it ships on every
+served page. Verified live with fresh no-cache fetches on /, /es, /blog, guides, /faq, /privacy,
+/sample-reservation. Found and fixed one gap: /onward-ticket/:country built its own head and had
+never included the shared tags (analytics was silently missing there too). TTFB after deploy:
+0.39-0.45s typical (one 0.93s cold-ish outlier), unchanged from the pre-change baseline; the
+external script loads client-side async so server time is untouched. Travelpayouts' "Check Drive
+connection" should now pass; run it from the TP dashboard to confirm on their side.
+163 tests pass (new test pins marker URL, async load, and each vendor attribute).
+
+## BLOCKED — 2026-07-28: five Design handoffs are not in local design-exports/
+
+Instruction received to implement Trust Band, Comparison Page, Visa Hub, Sample Showcase and the
+Peregrin Itinerary Document "now in design-exports/". Verified on disk: they are NOT there. The
+folder still holds only the Jul 24 evolution pass (already implemented) and brand assets. A
+project-wide search for files newer than Jul 26 finds nothing but my own STATE/SEO-map edits. The
+Jul 24 PDF handoff even references `design-exports/Peregrin Itinerary Document.dc.html`, which has
+never existed locally. This is standing rule 5's exact scenario (third occurrence): Claude Design
+writes to its own project; exports must be brought into the local design-exports/ (Liam downloads,
+or Cowork writes via the connected folder) before Claude Code can integrate.
+
+Done in the meantime (no design needed): dummyticket.com comparison row refined to "US$15 return
+itinerary, US$19 visa package" per the 27 Jul price watch (`5bf1f93`).
+
+Ready to execute the moment the files land: all five integrations, including wiring real PNR/
+passenger/segment data into the itinerary template, specimen watermark only on /sample-reservation,
+and the visa hub sourced from our published guides + cowork-drafts.
+
+## Done — 2026-07-28, Claude Code: conversion pass (`738a38c`)
+
+**Trust numbers, measured not asserted.** Homepage pricing area + results fee banner now carry:
+the guarantee ("Verifiable on the airline's own website, or your money back"), delivery time
+("about 2 minutes", from timed search ~2-4s + hold ~2s + checkout), and the hold window.
+`/api/search` now passes Duffel's `payment_required_by` through as `hold_expires_at`: each offer
+card shows its own "can be held unpaid until {date}" line, and the fee banner computes the real
+hour-range of the current results. Static copy says "most holds 24 to 72 hours" (live sampling:
+24h on BKK-SIN/MEX-BOG/SIN-DPS, 105h on LHR-CDG, so "most/usually" is accurate and the UI always
+shows the exact number). FAQ speed/validity/refund answers state the same numbers; refund answer
+now leads with the guarantee. All four languages (RU/HI machine-translated as usual).
+
+**Comparison pages.** `/blog/best-onward-ticket-services-2026` (7 services, table-led) and
+`/blog/peregrin-vs-onwardticket` (side-by-side incl. a "when OnwardTicket might suit you fine"
+section). Competitor prices dated 27 Jul 2026 (from Cowork's verified data); "not stated" wherever
+a site doesn't answer — no invented negatives. Both in the SEO map + SEO_TARGET_MAP.md; linked
+from dummy-ticket, how-to-show, onward-ticket-meaning guides; in sitemap; FAQPage schema on both.
+
+**Currency clarity.** Offer cards: "Airline's own fare: AUD 259.78, shown in the airline's
+currency. Not charged today. You only ever pay it if you later choose to confirm and fly."
+
+**FAQ/schema.** /faq now serves FAQPage JSON-LD (13 questions) generated by vm-extracting the same
+faqData the page renders (i18n-pages.js pattern), so schema and page cannot drift. Stable
+per-question anchors (`/faq#faq-refund-policy` etc.), footer "Refund guarantee" link, SPA hash
+routing handled. 162 tests pass.
+
+**Design handoffs:** evolution pass (trust band, Help nav, FAQ polish, SEO template) verified
+already implemented. Comparison template / visa hub / sample showcase handoffs have NOT landed in
+`design-exports/` yet — nothing new to integrate (standing rule 5).
+
+## Done — 2026-07-28, Claude Code: charge-safety while live holds are gated (`a017f73`)
+
+**Question:** live Stripe keys are on but Duffel live hold orders are still disabled — can a
+customer be charged without receiving a reservation?
+
+**Answer: no, by construction.** The hold is created BEFORE any payment: `/api/hold` makes the
+Duffel order with no Stripe involvement; the pay buttons only render after a successful hold; and
+both checkout routes look the order up with Duffel before creating a Stripe session, so a failed
+or never-created hold can never reach a payment page. With holds gated, every attempt dies at the
+hold step — charge-free. Verified end to end on live (real BKK→SIN search, real hold attempt:
+Duffel returns 403 insufficient_permissions "not allowed to create hold orders in live mode").
+
+**Two gaps closed anyway:**
+1. That raw Duffel 403 was shown verbatim to customers. `/api/hold` now maps it to a stable 503
+   `hold_unavailable`; the frontend shows "Reservations are briefly paused… no charge has been
+   made" in EN/ES/RU/HI (RU/HI machine-translated, same caveat as the rest). Self-heals the moment
+   Duffel enables live holds. Verified live: the API returns the friendly shape now.
+2. Real charge-then-fail risk found adjacent: the FARE webhook path charged, then paid the airline
+   via Duffel balance, and on failure only logged — keeping the money. Unreachable today (no holds
+   → no orders) but live the moment holds are enabled, and an empty Duffel balance is exactly the
+   likely failure. It now routes through `issueTicketAfterPayment` (same guarded path as ticket
+   conversion): idempotent on webhook retries, automatic full refund if issuance fails.
+
+New `test/hold-gated.test.js` pins the error mapping, the four-language copy, the
+order-lookup-before-Stripe-session ordering, and refund-on-failure. 162 tests pass.
+
+## Done — 2026-07-28, Claude Code: homepage search results relocation (`ee6838c`)
+
+**The leak.** Clicking "Search flights" fetched offers correctly, but the results card was positioned
+in the DOM *after* the entire marketing block (flexible-by-design, personas, reviews, the six embassy
+cards) — about 9,600px down the page, ~7,150px below the search button. Results appeared far
+off-screen, so the page looked like nothing happened. A re-reported issue: an earlier pass had added
+a loading state + `scrollToEl` + focus, but the results were still so far down that the scroll was a
+jarring 7,000px jump and easy to miss. Root cause was DOM ordering, not the scroll.
+
+**Fix.** Moved the results card (and its loading spinner) to sit immediately below the search form,
+before the marketing sections. All JS references are by `id`, so the search/loading/scroll handlers
+are unchanged. Results now render 428px below the search button and 247px *above* the marketing.
+
+**Verified live** (www.peregrin.travel, BKK→SIN): on submit the button shows "Searching real airline
+offers…" and disables (double-submit guard), the results card opens with a spinner; 6 real offers
+then render in place with the button restored; results card at doc-offset 2,881px vs the button at
+2,453px (in view). Clicking "Reserve" activates the passenger-details view at the top of the flow
+with its first field ready to focus. 157 tests pass.
 
 ## Done — 2026-07-25, Claude Code: embassy grid, sidebar, affiliate slots, entitlement, analytics
 
