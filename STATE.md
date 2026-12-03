@@ -7,9 +7,14 @@
   heartbeats), guides table. Env: POSTHOG_PERSONAL_API_KEY (LIAM TO ADD in Vercel: PostHog avatar >
   Settings > Personal API keys, project 531706 only, scope Query: Read), WEEKLY_TARGET (default 50).
   Suggest one privacy-policy line about the `pg_ft` first-visit cookie.
-- `ui-polish` branch: all 21 items built, tests 280/280, pushed (latest e9fff78), preview
-  peregrin-demo-git-ui-polish-peregrin.vercel.app checked on iPhone + desktop. NOT MERGED: waiting
-  for Liam's OK. Extras found in review: privacy page no longer repeats its title in the card;
+- `ui-polish` MERGED with Liam's OK (f19f031), LIVE and verified on www.peregrin.travel (all pages
+  200, /admin 401, one H1 on /privacy, no raw "](/", guide bylines, new price line).
+- Date fields fix on main (61cb14a), LIVE: on phones the form had shown the browser's raw date box
+  ("2026-12-24", "yyyy-mm-dd") since aca8a95. Now the formatted label ("24 Dec 2026", localised
+  months, "Select a date") always shows; phones get an invisible native date input on top so a tap
+  still opens the phone's picker. Checked at 390px and 1280px, EN/ES/RU/HI. Test added.
+- Note: the July guide "Dummy Ticket for a Visa Application" (targets that search term, steers to
+  a real reservation) shows in Popular guides lists. It doesn't call our product dummy; left as is. Extras found in review: privacy page no longer repeats its title in the card;
   ordinary guides now carry "By Liam, founder of Peregrin"; desktop comparison table prices wrap.
   Mobile homepage 5,926px -> 5,417px. Banned-string audit 0 on 17 URLs.
 - Still Liam: press SEND at /admin/waitlist-email; add a USD bank account in Stripe.
