@@ -13,6 +13,12 @@
   ("2026-12-24", "yyyy-mm-dd") since aca8a95. Now the formatted label ("24 Dec 2026", localised
   months, "Select a date") always shows; phones get an invisible native date input on top so a tap
   still opens the phone's picker. Checked at 390px and 1280px, EN/ES/RU/HI. Test added.
+- /admin/overview funnel fix on main (c78af8a): steps now use the tile events (search_submitted,
+  checkout_started, payment_clicked; route_entered/details_entered only exist from 3 Dec so they
+  showed 0). One HogQL query counts each step only for people who did every step above, so steps
+  never grow; Paid (Stripe) is capped at Clicked pay with a note if analytics missed a payer.
+  "Payment to email" tile is now the median. Tests 282/282. Live numbers NOT yet eyeballed: needs
+  Liam signed in on www.peregrin.travel/admin/overview.
 - Note: the July guide "Dummy Ticket for a Visa Application" (targets that search term, steers to
   a real reservation) shows in Popular guides lists. It doesn't call our product dummy; left as is. Extras found in review: privacy page no longer repeats its title in the card;
   ordinary guides now carry "By Liam, founder of Peregrin"; desktop comparison table prices wrap.
