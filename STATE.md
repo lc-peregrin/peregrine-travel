@@ -1,5 +1,24 @@
 # Peregrin Travel — state
 
+2026-12-06 (growth), Claude Code: branch `growth-plumbing` (site repo, 0306f20), PREVIEW ONLY, NOT MERGED, waiting
+for Liam's OK. Preview: https://peregrin-demo-git-growth-plumbing-peregrin.vercel.app (Vercel login). Tests 322/322
+(19 new in test/growth-plumbing.test.js). Banned-word audit of the diff: clean.
+- Partners: ?ref=<code> listed in site/data/partners.json sets pg_ref (60 days, first click wins, SameSite=Lax,
+  Secure) via POST /api/ref. Partner visitors get US$2 off automatically (Stripe coupon), "Partner discount: US$2
+  off" on the details step (EN/ES/RU/HI); one US$2 per order, partner beats a ?code. ref on the Checkout session and
+  the order, posthog.register({ref}). Only partner now is "test" (test_only: works on previews, never in production).
+- /partners (+ /es /ru /hi): 20%, 60-day cookie, monthly PayPal or Wise, free test reservation, "Apply by email"
+  (mailto hello@ subject "Partner application"). "Partners" in every footer and the sitemap.
+- Monthly payouts: `node --env-file=.env.local scripts/partner-report.js 2026-12` (needs the live Stripe key).
+- Every order now stores ph_id (PostHog distinct_id), utm_source, utm_campaign, device. Server-side order events
+  use ph_id. /admin/overview: Partner sales, Paid by source (adds Partner, Instagram), Paid by device.
+  /admin/orders: Source column. Orders before this merge show "Not recorded" for device.
+- Meta Pixel: loads only when META_PIXEL_ID is set in Vercel (not set yet). PageView, InitiateCheckout, Purchase.
+- ?code=INSTA = US$2 off, like REDDIT.
+- Screenshots: screenshots/growth-plumbing/ (admin tables rendered from the branch code with sample orders; not
+  checked behind the preview's admin login).
+- Liam to decide: merge. After merge: add real partners to data/partners.json; set META_PIXEL_ID in Vercel.
+
 2026-12-06 (homepage, final), Claude Code: `homepage-fix` MERGED to main with Liam's OK (33565ad) and LIVE. Tests
 303/303. Verified on www.peregrin.travel: /, /es, /ru, /hi, /faq, /sample-reservation 200; new H1 in all four
 languages; no blue box, personas, reviews or waitlist; phone page 4,107px, From/To above the fold; 8 FAQ
