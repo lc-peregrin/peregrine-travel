@@ -1,5 +1,22 @@
 # Peregrin Travel — state
 
+2026-12-06 (homepage), Claude Code: branch `homepage-fix` (site repo, 1e9650e), PREVIEW ONLY, NOT MERGED, waiting
+for Liam's OK. Preview: https://peregrin-demo-git-homepage-fix-peregrin.vercel.app (Vercel login). Tests 303/303.
+- Hero: "A real flight reservation in your name, in minutes." + one sub-line ("... From US$14.99."). Blue box,
+  eyebrow and the partner-agency box under the form removed. From/To end at 374px on a 390x844 phone.
+- One trust strip under the form (4 items + Visa/Mastercard/Apple Pay/Google Pay + the sample-popup link).
+- Body: How it works (3 steps + How verification works), pricing (one-way/return + extra traveller, from
+  /api/pricing), the four trust cards, FAQ (8 questions from the /faq data), "Get my reservation", footer.
+  Removed: "Perfect for", embassy quote cards, 3-card band, reviews section (comes back at 5+ real reviews).
+  The 10 ranked country guide links moved above the footer (SEO internal links kept). The green "Flexible by
+  design", check-mark and yellow boxes were already gone from the live page; their unused copy is now deleted.
+- Mobile sticky "Get my reservation" bar past the form. PostHog: hero_cta_click (Continue), sticky_cta_click.
+- Numbers: phone page 5,302px -> 4,107px. Lighthouse mobile performance (local avionward, median of 3)
+  80 -> 84; live / before: 80. Accessibility 92 both (old form-label items, not new).
+- Also: FAQ "Is this legal?" EN now says "make up booking references" (was "fake"); trust-card descriptions
+  now translate (they showed English on /es /ru /hi); SEO map H1 updated (keyword stays in title/meta/sub-line).
+- Screenshots: screenshots/homepage-fix-*.jpg. Liam to decide: merge; whether the embassy quotes should return.
+
 2026-12-06 (final), Claude Code: `avionward-pdf-primary` MERGED to main with Liam's OK (6c75d2e) and LIVE.
 Tests 298/298. Verified on www.peregrin.travel: /, /es, /ru, /hi, /faq, /sample-reservation 200; homepage popup
 "What you receive"; FAQ "You receive two things by email"; /sample-reservation/document.pdf 301 to the page;
