@@ -1,5 +1,12 @@
 # Peregrin Travel — state
 
+2026-12-06 (later), Claude Code: `avionward-pdf-primary` round 2 pushed (9e193dc), still NOT MERGED. Tests 297/297.
+- Unreadable PDF text: sent as normal + alert to Liam (flag "PDF unreadable, sent unchecked"). Only readable
+  text with blocked words holds a PDF. Negations ("not a ticket", "not an e-ticket", "not a boarding pass") ignored.
+- Homepage sample popup rebuilt as a sample of our confirmation email (EN/ES/RU/HI); no Peregrin document.
+- BLOCKED: real-PDF check (AV-649625 Vietnam Airlines, AV-201857 Singapore Airlines, AV-955400 Emirates) needs
+  AVIONWARD_API_KEY in site/.env.local (not on this Mac). Then: node --env-file=.env.local scripts/check-avionward-pdfs.mjs AV-649625 AV-201857 AV-955400
+
 2026-12-06, Claude Code: branch `avionward-pdf-primary` (site repo), PREVIEW ONLY, NOT MERGED, waiting for Liam's OK.
 Preview: https://peregrin-demo-git-avionward-pdf-primary-peregrin.vercel.app . Tests 294/294.
 - Customers now get Avionward's PDF unaltered, named [AIRLINE_REF]-reservation.pdf. Our Peregrin PDF is no
