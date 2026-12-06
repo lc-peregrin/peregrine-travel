@@ -1,5 +1,15 @@
 # Peregrin Travel — state
 
+2026-12-06 (final), Claude Code: `avionward-pdf-primary` MERGED to main with Liam's OK (6c75d2e) and LIVE.
+Tests 298/298. Verified on www.peregrin.travel: /, /es, /ru, /hi, /faq, /sample-reservation 200; homepage popup
+"What you receive"; FAQ "You receive two things by email"; /sample-reservation/document.pdf 301 to the page;
+/admin/orders 401; temporary /admin/avionward-pdf-check 404; /api/pricing fulfilment_mode avionward.
+- Last changes before merge: unverifiable-airline line softened to "This airline may not show held reservations on
+  its website. Check-in and immigration staff can see it in the airline's system." (EN/ES/RU/HI). Wording check now
+  also holds a PDF that prints lc@peregrin.travel or "Liam Conroy" (incl. CONROY/LIAM).
+- Next: watch the first live order (customer email, single Avionward PDF attached, no false hold). UNVERIFIABLE_AIRLINES
+  still defaults to "Avianca,Vietnam Airlines"; set it in Vercel once Avionward drops Vietnam Airlines if wanted.
+
 2026-12-06 (latest), Claude Code: real-PDF check DONE on the Vercel preview (admin login, preview's own key,
 temporary route, now removed: 600df5e, 404 verified). `avionward-pdf-primary` still NOT MERGED; tests 297/297.
 - AV-649625 Vietnam Airlines VN3940 SGN>MNL, ref YZ5CUA: readable, ref found in PDF, PASS, unverifiable flag on.
