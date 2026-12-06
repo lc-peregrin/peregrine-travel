@@ -1,5 +1,16 @@
 # Peregrin Travel — state
 
+2026-12-06 (latest), Claude Code: real-PDF check DONE on the Vercel preview (admin login, preview's own key,
+temporary route, now removed: 600df5e, 404 verified). `avionward-pdf-primary` still NOT MERGED; tests 297/297.
+- AV-649625 Vietnam Airlines VN3940 SGN>MNL, ref YZ5CUA: readable, ref found in PDF, PASS, unverifiable flag on.
+- AV-201857 Singapore Airlines SQ8615+SQ184 BKK>SIN>SGN, ref E8AM7L (agency "Booking ref" Z79LLV also printed): PASS.
+- AV-955400 Emirates EK5151 BKK>SYD, ref CSSICJ: PASS (older PDF layout).
+- Bug found and fixed (cd48298): first run HELD VN and SQ for "fare amount" because font/image streams were read as
+  text. Now only page-content streams are read; the held alert lists the exact words that matched.
+- Liam to decide: (1) the Vietnam Airlines PDF itself says to manage the booking on the Vietnam Airlines website,
+  while our email says that airline doesn't show held reservations; (2) the Emirates (older) PDF says "A confirmation
+  email has been sent to lc@peregrin.travel" and thanks Liam by name; customers would see our address.
+
 2026-12-06 (later), Claude Code: `avionward-pdf-primary` round 2 pushed (9e193dc), still NOT MERGED. Tests 297/297.
 - Unreadable PDF text: sent as normal + alert to Liam (flag "PDF unreadable, sent unchecked"). Only readable
   text with blocked words holds a PDF. Negations ("not a ticket", "not an e-ticket", "not a boarding pass") ignored.
