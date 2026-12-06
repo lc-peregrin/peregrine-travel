@@ -1,5 +1,12 @@
 # Peregrin Travel — state
 
+2026-12-06 (homepage, final), Claude Code: `homepage-fix` MERGED to main with Liam's OK (33565ad) and LIVE. Tests
+303/303. Verified on www.peregrin.travel: /, /es, /ru, /hi, /faq, /sample-reservation 200; new H1 in all four
+languages; no blue box, personas, reviews or waitlist; phone page 4,107px, From/To above the fold; 8 FAQ
+questions; prices from /api/pricing; sticky bar shows past the form and hides at the final button.
+- Next: after about a week, compare in PostHog how many visitors search (search_submitted / visitors) against
+  the 27% before, and how often hero_cta_click and sticky_cta_click fire.
+
 2026-12-06 (homepage), Claude Code: branch `homepage-fix` (site repo, 1e9650e), PREVIEW ONLY, NOT MERGED, waiting
 for Liam's OK. Preview: https://peregrin-demo-git-homepage-fix-peregrin.vercel.app (Vercel login). Tests 303/303.
 - Hero: "A real flight reservation in your name, in minutes." + one sub-line ("... From US$14.99."). Blue box,
