@@ -1,5 +1,27 @@
 # Peregrin Travel — state
 
+2026-12-06, Claude Code: branch `avionward-pdf-primary` (site repo), PREVIEW ONLY, NOT MERGED, waiting for Liam's OK.
+Preview: https://peregrin-demo-git-avionward-pdf-primary-peregrin.vercel.app . Tests 294/294.
+- Customers now get Avionward's PDF unaltered, named [AIRLINE_REF]-reservation.pdf. Our Peregrin PDF is no
+  longer made for Avionward orders (admin "Peregrin PDF" link and route removed).
+- On reservation.ready / poller: GET /orders/{n}; flights[], passengers[] (as booked) and airline_reference
+  stored on the PaymentIntent (av_flights, av_flights_2, av_pax_booked, av_ref). Local times never converted.
+- New ready email (EN/ES/RU/HI): "Your reservation is confirmed.", large airline reference, each flight as text,
+  passengers as booked, "Show the attached reservation... Valid until [UTC]", unverifiable-airline line
+  (env UNVERIFIABLE_AIRLINES, default "Avianca,Vietnam Airlines"), payment (amount, date, card last 4), support.
+  Empty flights: still sent without flight lines, Liam alerted. Sample render: reports/avionward-email-preview-2026-12-06.html
+- Wording check: e-ticket / electronic ticket / ticket number / receipt / purchase summary / a fare amount, OR an
+  unreadable PDF (reference not found in its text) -> not sent, Needs attention, Liam emailed once with the PDF.
+  Admin order page has "Send to customer anyway". 12h auto-refund leaves held orders alone.
+- /admin/orders: airline, flight numbers, local times, airline reference, flags (unverifiable airline, PDF held).
+- /sample-reservation: describes agency document + our confirmation email, watermarked sample email, no logos,
+  no Peregrin PDF sample (old /sample-reservation/document.pdf 301s to the page). FAQ "What exactly do I get?" x4.
+- Liam to decide: (1) homepage "See a sample" popup still shows a Peregrin-branded mock document ("This is what
+  you show at the desk"); not in the brief, left unchanged. (2) Is "unreadable PDF = hold" right? If Avionward's
+  real PDFs don't extract, every order would be held: check the first preview/live order. (3) Duffel/manual modes
+  (not live) still generate our airline-branded PDF. (4) Prompt was cut off at "Preview with A".
+- Before merge: set UNVERIFIABLE_AIRLINES in Vercel if the default list should differ.
+
 2026-12-03 (later), Claude Code:
 - `admin-dashboard` MERGED with Liam's OK (b70215b). /admin now opens /admin/overview: tiles,
   weekly pace vs target, funnel (visitors > route > search > details > pay > paid), last 20 orders,
