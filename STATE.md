@@ -1,5 +1,15 @@
 # Peregrin Travel — state
 
+2026-12-09 (live checks + guide box), Claude Code: live checks on www.peregrin.travel, all PASS, nothing paid.
+- No code: details step and Stripe Checkout US$14.99 one-way, US$19.99 return.
+- ?code=INSTA and ?code=REDDIT: "Code ... applied: US$2 off", button US$12.99, Stripe shows the code and US$12.99.
+  Stripe opens on AUD for an Australian visitor (adaptive pricing); the USD option shows the figures above.
+- 4 unpaid live Checkout sessions were opened (live-check@example.com, reminder unticked): they expire in 1 hour and
+  count in "Checkouts started" on /admin/overview today. Screenshots: screenshots/live-checks-2026-12-09/.
+- BLOCKED: guide-booking-box. The brief peregrin/CLAUDE_CODE_PROMPT_2026-12-04_GUIDE_BOOKING_BOX.md is not in this
+  folder, not in Google Drive (search empty) and not in artifacts; no branch or code has guide_box_viewed. Waiting
+  for Liam to put the brief in automation/ (or paste it). No branch created yet.
+
 2026-12-09 (growth, final), Claude Code: `growth-plumbing` MERGED to main with Liam's OK (00dae74) and LIVE. Tests
 322/322. Verified on www.peregrin.travel: /, /es, /ru, /hi, /faq, /sample-reservation, /partners (+ /es /ru /hi) all
 200; Partners link in the footer; 4 partner URLs in the sitemap; ref script on the homepage; /api/pricing has
