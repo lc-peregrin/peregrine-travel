@@ -1,5 +1,13 @@
 # Peregrin Travel — state
 
+2026-12-09 (growth, final), Claude Code: `growth-plumbing` MERGED to main with Liam's OK (00dae74) and LIVE. Tests
+322/322. Verified on www.peregrin.travel: /, /es, /ru, /hi, /faq, /sample-reservation, /partners (+ /es /ru /hi) all
+200; Partners link in the footer; 4 partner URLs in the sitemap; ref script on the homepage; /api/pricing has
+partner_ref; the "test" partner is refused in production (POST /api/ref 404, no cookie); no Meta Pixel (META_PIXEL_ID
+not set yet).
+- Next (Liam): add real partners to site/data/partners.json (code, name, email, rate, active: true) and Claude Code
+  pushes it; set META_PIXEL_ID in Vercel to switch the pixel on; run scripts/partner-report.js early each month.
+
 2026-12-06 (growth), Claude Code: branch `growth-plumbing` (site repo, 0306f20), PREVIEW ONLY, NOT MERGED, waiting
 for Liam's OK. Preview: https://peregrin-demo-git-growth-plumbing-peregrin.vercel.app (Vercel login). Tests 322/322
 (19 new in test/growth-plumbing.test.js). Banned-word audit of the diff: clean.
