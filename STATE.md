@@ -1,5 +1,30 @@
 # Peregrin Travel — state
 
+2026-12-16 (PostHog GeoIP + homepage rage clicks), Claude Code: branch `posthog-geoip-rageclicks` (site repo,
+66b38c6), PREVIEW ONLY, NOT MERGED, waiting for Liam's OK. Preview:
+https://peregrin-demo-git-posthog-geoip-rageclicks-peregrin.vercel.app (Vercel login). Worktree:
+/Users/liamconroy/Projects/peregrine-posthog. Tests 336/336 on main's base (11 new: test/posthog-geoip.test.js,
+test/old-browser-syntax.test.js). Screenshots: screenshots/posthog-geoip-rageclicks/.
+- GeoIP cause: posthog-js sends every capture to /ingest/i/v0/e/ (trailing slash), which the vercel.json rewrites
+  miss, so the Express proxy in iad1 carried them and dropped the visitor IP: PostHog saw Ashburn, US for everyone.
+  Fix: proxy forwards the visitor IP as X-Forwarded-For; server-side events set $ip from the request, or
+  $geoip_disable when there is none (webhooks, crons). POSTHOG_HOST default now US (prod already sets it: server
+  events do arrive). Code in site/posthog-server.js.
+- Proof (PostHog event geoip_proxy_test, same Sydney machine): live proxy -> US/Ashburn; preview proxy -> AU/Sydney.
+  Countries already recorded stay wrong; correct data starts at merge.
+- Rage clicks (no recordings, session recording is off; read from $rageclick $elements): ~98 of 140 were the
+  calendar "next month" arrow. It worked, but people tapped it 5 to 23 times to reach their month, and the return
+  calendar reopened on today. Fix: month dropdown (24 months), return opens on the departure month, 40px arrows on
+  phones, touch-action: manipulation. Next biggest: tapping the From/To fields (24), not changed.
+- Errors (72 on /): 63 "Object Not Found Matching Id" = Microsoft link-scanner bots (7 "people", Windows Chrome),
+  now dropped in before_send; 5 "Failed to fetch" = search with a dropped connection left the button stuck on
+  "Searching", now shows the normal error; 2 "Script error." = opaque third-party script errors, dropped;
+  1 "Unexpected token ?" = old browser vs `??` in the app script, rewritten, test bans ?. and ??; 1 "Maximum call
+  stack" on iOS Chrome, no usable stack, left alone.
+- Not verified: the before_send filter live (PostHog is production-only, check $exception volume after merge).
+  Not touched: Meta files (meta-ads-admin branch). Merging this and meta-ads-admin may conflict only in server.js's
+  PostHog head tag area; rerun npm test after the second merge.
+
 2026-12-15 (guide booking box), Claude Code: branch `guide-booking-box` (site repo, 9e030b1), PREVIEW ONLY, NOT
 MERGED, waiting for Liam's OK. Preview: https://peregrin-demo-git-guide-booking-box-peregrin.vercel.app (Vercel
 login). Built in a separate worktree, /Users/liamconroy/Projects/peregrine-guide-box. Tests 336/336 (11 new in
@@ -37,8 +62,7 @@ for Liam's OK. Preview: https://peregrin-demo-git-meta-ads-admin-peregrin.vercel
   pixel > Settings > Conversions API > Generate access token), META_ADS_TOKEN (system user, ads_read). Optional:
   META_CAPI_TEST_CODE for testing. Ads' URL parameters must carry utm_content={{ad.id}} for per-ad bookings.
 - Not verified: real Meta API calls (no token yet), pixel firing (env not set). Check both on the preview after env.
-- PENDING: PostHog GeoIP + homepage rage clicks/errors task was asked for but not started; a handoff to its own
-  session needs Liam's approval.
+- PostHog GeoIP + homepage rage clicks/errors: done on its own preview branch, see the posthog-geoip-rageclicks entry.
 
 2026-12-15 (city codes, final), Claude Code: `city-code-airports` MERGED to main with Liam's OK (3a17495) and LIVE.
 Tests 325/325. Verified on www.peregrin.travel: /api/places returns airports only (sao paulo -> CGH, GRU, VCP; london,
