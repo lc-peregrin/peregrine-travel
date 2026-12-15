@@ -1,5 +1,23 @@
 # Peregrin Travel — state
 
+2026-12-15 (Meta ads), Claude Code: branch `meta-ads-admin` (site repo, 5a59dc1), PREVIEW ONLY, NOT MERGED, waiting
+for Liam's OK. Preview: https://peregrin-demo-git-meta-ads-admin-peregrin.vercel.app (Vercel login). Tests 334/334
+(9 new in test/meta-ads.test.js). Screenshots (sample data): screenshots/meta-ads-admin/.
+- Pixel (already built 6 Dec, never switched on): PageView everywhere; ViewContent when a route search returns
+  results; InitiateCheckout moved to the pay click; Purchase on the success page, event_id = Stripe PaymentIntent id.
+- Conversions API Purchase from the Stripe webhook (both paid paths), same event_id, hashed email + fbc only.
+- Attribution: first-touch cookie now 30 days (was 90) and keeps utm_content + fbclid; orders store utm_medium and
+  utm_content. Meta = utm_source meta OR code INSTA OR fbclid (INSTA used to count as Instagram). Meta row added to
+  Traffic sources and Paid by source.
+- /admin/overview "Meta ads" card (Marketing API, cached 30 min; without token shows own bookings/revenue + "Connect
+  Meta to see spend").
+- Liam to add in Vercel (Production + Preview): META_PIXEL_ID=1006200979236799, META_CAPI_TOKEN (Events Manager >
+  pixel > Settings > Conversions API > Generate access token), META_ADS_TOKEN (system user, ads_read). Optional:
+  META_CAPI_TEST_CODE for testing. Ads' URL parameters must carry utm_content={{ad.id}} for per-ad bookings.
+- Not verified: real Meta API calls (no token yet), pixel firing (env not set). Check both on the preview after env.
+- PENDING: PostHog GeoIP + homepage rage clicks/errors task was asked for but not started; a handoff to its own
+  session needs Liam's approval.
+
 2026-12-15 (city codes, final), Claude Code: `city-code-airports` MERGED to main with Liam's OK (3a17495) and LIVE.
 Tests 325/325. Verified on www.peregrin.travel: /api/places returns airports only (sao paulo -> CGH, GRU, VCP; london,
 new york, tokyo -> airports only, no city rows); homepage 200. Not exercised live: a real unknown_airport hold (no
