@@ -1,5 +1,27 @@
 # Peregrin Travel — state
 
+2026-12-15 (guide booking box), Claude Code: branch `guide-booking-box` (site repo, 9e030b1), PREVIEW ONLY, NOT
+MERGED, waiting for Liam's OK. Preview: https://peregrin-demo-git-guide-booking-box-peregrin.vercel.app (Vercel
+login). Built in a separate worktree, /Users/liamconroy/Projects/peregrine-guide-box. Tests 336/336 (11 new in
+test/guide-booking-box.test.js). Screenshots: screenshots/guide-booking-box/.
+- Every country guide has `destination: "PE/LIM"` front-matter and a booking box after the intro ("Need proof of
+  onward travel from Peru?"), an end block, and a mobile sticky bar between them. Price comes from /api/pricing.
+  Buttons link to /<lang>?to=LIM&country=peru&utm_source=guide&utm_content=<slug>#search. The homepage puts the
+  airport in FROM, leaves TO empty and focused, and keeps the date at today+21.
+- Counts: EN 36 country guides with the box (32 with an airport, 4 country-only), ES 8 (6 + 2), RU/HI 0 (no guides).
+  No destination (plain link, end block only): the 12 general guides (onward-ticket-meaning, Schengen, legality...).
+- Airport unclear, box links to the plain homepage: Cambodia (PNH replaced by Techo), India (DEL/BOM), USA, Vietnam
+  (HAN/SGN). Judgement calls: Georgia TBS, South Africa JNB, Costa Rica SJO, Japan NRT, Bali DPS, Dubai DXB.
+- Clean-up: at most two CTA blocks per guide; pitch blockquote + italic CTA removed on country guides; sidebar CTA
+  and repeated checklist removed; every ES product link stays under /es. Checker: "proof needed" results link to
+  the prefilled search. No /airlines pages exist.
+- Tracking: guide_box_viewed {slug} once, guide_to_product_click {slug, destination, position, lang},
+  search_submitted gets {prefilled, source_slug}. Verified in the page on the preview, NOT in PostHog: POSTHOG_KEY is
+  set for Production only in Vercel, so PostHog doesn't load on previews. Check in PostHog after merge.
+- Lighthouse mobile, Peru guide, local, median of 3: before 86, after 84 (LCP ~3.9s both, CLS 0.007 both): noise.
+- Next: Liam OKs -> merge to main. Note: site/ checkout is on meta-ads-admin with uncommitted work; merge from the
+  worktree, don't switch branches in site/.
+
 2026-12-15 (Meta ads), Claude Code: branch `meta-ads-admin` (site repo, 5a59dc1), PREVIEW ONLY, NOT MERGED, waiting
 for Liam's OK. Preview: https://peregrin-demo-git-meta-ads-admin-peregrin.vercel.app (Vercel login). Tests 334/334
 (9 new in test/meta-ads.test.js). Screenshots (sample data): screenshots/meta-ads-admin/.
