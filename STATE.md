@@ -22,8 +22,8 @@ test/old-browser-syntax.test.js). Screenshots: screenshots/posthog-geoip-ragecli
   1 "Unexpected token ?" = old browser vs `??` in the app script, rewritten, test bans ?. and ??; 1 "Maximum call
   stack" on iOS Chrome, no usable stack, left alone.
 - Not verified: the before_send filter live (PostHog is production-only, check $exception volume after merge).
-  Not touched: Meta files (meta-ads-admin branch). Merging this and meta-ads-admin may conflict only in server.js's
-  PostHog head tag area; rerun npm test after the second merge.
+  Not touched: Meta files. git merge-tree says this and meta-ads-admin merge cleanly; rerun npm test after the
+  second merge anyway.
 
 2026-12-15 (guide booking box), Claude Code: branch `guide-booking-box` (site repo, 9e030b1), PREVIEW ONLY, NOT
 MERGED, waiting for Liam's OK. Preview: https://peregrin-demo-git-guide-booking-box-peregrin.vercel.app (Vercel
