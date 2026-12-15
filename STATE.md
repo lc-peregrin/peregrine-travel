@@ -1,5 +1,19 @@
 # Peregrin Travel — state
 
+2026-12-15 (city codes), Claude Code: branch `city-code-airports` (site repo), PREVIEW ONLY, NOT MERGED, waiting for
+Liam's OK. Preview: https://peregrin-demo-git-city-code-airports-peregrin.vercel.app (Vercel login). Tests 325/325.
+- Cause: order pi_3UmjaJGkpUSv7NvR0bo9FZDL failed with Avionward unknown_airport because the customer picked SAO
+  (a city code). It went down the old 400 path, so it was refunded automatically.
+- Fix: 20 city codes map to their main airport (SAO>GRU, LON>LHR, NYC>JFK ... BER>BER) at checkout and again right
+  before every Avionward order (avionward.js CITY_MAIN_AIRPORT). The search box (/api/places) now suggests airports
+  only: a city result is swapped for its own airports.
+- unknown_airport from Avionward now: no auto-refund; order goes to needs_attention (12h auto-refund skips it), Liam
+  gets an email with the link, and /admin/orders/<id> has From/To boxes + "Retry order" (new idempotency key, only
+  for orders that were never placed). Every other 400 still refunds as before.
+- Tests added: SAO>IST placed as GRU>IST; airport-only suggestions; unknown_airport hold, email and retry.
+- Next: Liam checks the preview and says OK -> merge to main. Not verified: the real Duffel city result shape on
+  the preview (search "sao paulo" should list GRU/CGH/VCP, no SAO row).
+
 2026-12-09 (live checks + guide box), Claude Code: live checks on www.peregrin.travel, all PASS, nothing paid.
 - No code: details step and Stripe Checkout US$14.99 one-way, US$19.99 return.
 - ?code=INSTA and ?code=REDDIT: "Code ... applied: US$2 off", button US$12.99, Stripe shows the code and US$12.99.
