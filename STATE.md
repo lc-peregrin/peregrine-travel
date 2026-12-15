@@ -1,5 +1,11 @@
 # Peregrin Travel — state
 
+2026-12-15 (city codes, final), Claude Code: `city-code-airports` MERGED to main with Liam's OK (3a17495) and LIVE.
+Tests 325/325. Verified on www.peregrin.travel: /api/places returns airports only (sao paulo -> CGH, GRU, VCP; london,
+new york, tokyo -> airports only, no city rows); homepage 200. Not exercised live: a real unknown_airport hold (no
+order placed). Note: Duffel labels a few odd codes as airports (e.g. NYS under "new york"); if Avionward rejects one,
+the new hold + email catches it. Preview env's Duffel key is invalid (401), so search can't be tested on previews.
+
 2026-12-15 (city codes), Claude Code: branch `city-code-airports` (site repo), PREVIEW ONLY, NOT MERGED, waiting for
 Liam's OK. Preview: https://peregrin-demo-git-city-code-airports-peregrin.vercel.app (Vercel login). Tests 325/325.
 - Cause: order pi_3UmjaJGkpUSv7NvR0bo9FZDL failed with Avionward unknown_airport because the customer picked SAO
