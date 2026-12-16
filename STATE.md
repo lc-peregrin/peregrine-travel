@@ -1,5 +1,16 @@
 # Peregrin Travel — state
 
+2026-12-16 (housekeeping), Claude Code: no code changed. Confirmed addcece and 83b7a2b on origin/main and live
+(Peru guide box with US$14.99 links to /?to=LIM; homepage calendar month dropdown, 24 months). site/ is on
+meta-ads-admin and clean (its work was committed as 5a59dc1). With Liam's OK removed worktrees
+/Users/liamconroy/Projects/peregrine-posthog and .claude/worktrees/agitated-perlman-49a6bb, and 27 merged local site
+branches (remote branches untouched). Kept the July stash on claude/seo-upgrade-night (likely stale).
+- Still unmerged: meta-ads-admin (Liam: Meta env vars in Vercel, check preview, OK), guide-click-beacon (worktree
+  /Users/liamconroy/Projects/peregrine-guide-box, Liam's OK), claude/pricing-and-design-v1 (July, superseded;
+  recommend deleting, waiting for Liam). Both open branches merge cleanly with main.
+- Working rules from Liam (this is now the main session): one task at a time, own worktree per task, preview only,
+  merge only on explicit OK; after merge run tests on main, check live, STATE entry, delete worktree.
+
 2026-12-16 (guide booking box, final), Claude Code: `guide-booking-box` MERGED to main with Liam's OK (83b7a2b,
 merged on top of the PostHog GeoIP merge; tests 347/347) and LIVE. Verified on www.peregrin.travel: ES Peru guide box
 links to /es?to=LIM..., price US$14.99, sticky bar shows; clicking it lands on /es with FROM=LIM, TO empty.
