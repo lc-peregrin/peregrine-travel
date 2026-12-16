@@ -1,5 +1,14 @@
 # Peregrin Travel — state
 
+2026-12-16 (guide booking box, final), Claude Code: `guide-booking-box` MERGED to main with Liam's OK (83b7a2b,
+merged on top of the PostHog GeoIP merge; tests 347/347) and LIVE. Verified on www.peregrin.travel: ES Peru guide box
+links to /es?to=LIM..., price US$14.99, sticky bar shows; clicking it lands on /es with FROM=LIM, TO empty.
+- PostHog: guide_box_viewed arrived (07:08 UTC). guide_to_product_click from that sticky-bar click did NOT arrive:
+  the page left before PostHog's batch went (65 older clicks exist, so some get through). Fix on branch
+  `guide-click-beacon` (940dddc): send that event by beacon immediately. PREVIEW ONLY, waiting for Liam's OK; can
+  only be confirmed in PostHog on live (previews have no POSTHOG_KEY).
+- My test browser is marked peregrin_internal=1 (test user in PostHog).
+
 2026-12-16 (PostHog GeoIP, final), Claude Code: `posthog-geoip-rageclicks` MERGED to main with Liam's OK (addcece)
 and LIVE on www.peregrin.travel. Tests 336/336 on the merged tree. Verified live in PostHog: every event since the
 deploy (07:06 UTC) from Sydney reads AU/Sydney, including posthog-js's own compressed browser events; events just
