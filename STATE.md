@@ -1,5 +1,22 @@
 # Peregrin Travel — state
 
+2026-12-16 (SEO batch 1: airline pages + NZ fix), Claude Code: branch `seo-airlines-batch-1` (site repo, a0267ac),
+PREVIEW ONLY, NOT MERGED, waiting for Liam's OK. Brief: automation/seo-batch-2026-12-16/BRIEF.md. Preview:
+https://peregrin-demo-git-seo-airlines-batch-1-peregrin.vercel.app/airlines (Vercel login). Worktree:
+/Users/liamconroy/Projects/peregrine-seo-airlines. Tests 379/379 (11 new in test/airline-pages.test.js).
+- /airlines + 3 pages (Cebu Pacific, AirAsia, Jetstar) on the guide template; NZ guide now says paid ticket, no
+  box/end block (new front-matter cta: "none"); inbound links; sitemap; llms.txt; footer + /blog links.
+- Jetstar CoC checked 16 Dec: labelled August 2026; cl. 3.1 "evidence of onward travel" (page already uses it);
+  9.1, 12.1, 12.2 match the page.
+- Judgement calls: airline pages keep their own pitch CTA and drop the end block (box + pitch = 2 CTA blocks);
+  sticky bar generic on airline pages; forum links nofollow ugc site-wide; visa hub now a live link target (was
+  being unwrapped). No NZ line existed in llms.txt, added one. IndexNow is not wired on deploy: run
+  scripts/indexnow.mjs with the URLs after merge.
+- Open for Liam: Cebu meta measures 156 chars (brief says 154). EN NZ guide still has 3 lines implying a reservation
+  works (meta description, intro, step 3). Checker: NZ "proof needed" result still shows the buy button (plain
+  link) and the checker FAQ JSON-LD says a reservation satisfies checks like a ticket. No ES/RU/HI NZ pages exist;
+  hub NZ entry has no claim.
+
 2026-12-16 (airport search, final), Claude Code: `airport-search-cleanup` MERGED to main with Liam's OK (fb71dcd)
 and LIVE. Tests 368/368 on the merged tree and on main. Live /api/places: syd SYD WSI YQY; lon LHR LGW STN LTN LCY;
 par CDG ORY PBH PED PBM; new york JFK EWR LGA SWF; mel MEL MEB MLN MBW MLB; bangkok BKK DMK; bali DPS BPN; dps DPS
