@@ -1,7 +1,16 @@
 # Peregrin Travel — state
 
+2026-12-16 (PostHog GeoIP, final), Claude Code: `posthog-geoip-rageclicks` MERGED to main with Liam's OK (addcece)
+and LIVE on www.peregrin.travel. Tests 336/336 on the merged tree. Verified live in PostHog: every event since the
+deploy (07:06 UTC) from Sydney reads AU/Sydney, including posthog-js's own compressed browser events; events just
+before it read US/Ashburn. Live calendar has the month dropdown and the return opens on the departure month.
+- Next: in about a week, check in PostHog that countries look real, homepage $exception volume dropped, and
+  calendar rage clicks fell. A few of my live test events/pageviews (geoip_proxy_test, browser "Claude") are in
+  PostHog; geoip_proxy_test / geoip_probe events are tagged $internal_or_test_user.
+- The site repo worktree /Users/liamconroy/Projects/peregrine-posthog can be removed (branch merged).
+
 2026-12-16 (PostHog GeoIP + homepage rage clicks), Claude Code: branch `posthog-geoip-rageclicks` (site repo,
-66b38c6), PREVIEW ONLY, NOT MERGED, waiting for Liam's OK. Preview:
+66b38c6). Since merged, see the entry above. Preview:
 https://peregrin-demo-git-posthog-geoip-rageclicks-peregrin.vercel.app (Vercel login). Worktree:
 /Users/liamconroy/Projects/peregrine-posthog. Tests 336/336 on main's base (11 new: test/posthog-geoip.test.js,
 test/old-browser-syntax.test.js). Screenshots: screenshots/posthog-geoip-rageclicks/.
