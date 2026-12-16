@@ -1,5 +1,15 @@
 # Peregrin Travel — state
 
+2026-12-16 (airport search, final), Claude Code: `airport-search-cleanup` MERGED to main with Liam's OK (fb71dcd)
+and LIVE. Tests 368/368 on the merged tree and on main. Live /api/places: syd SYD WSI YQY; lon LHR LGW STN LTN LCY;
+par CDG ORY PBH PED PBM; new york JFK EWR LGA SWF; mel MEL MEB MLN MBW MLB; bangkok BKK DMK; bali DPS BPN; dps DPS
+(also bkk, sin, kul, mnl, han own airport first; Париж CDG ORY; phuket HKT). Edge cache works: second request
+x-vercel-cache HIT. Real search on www: picked BKK and SIN from the dropdown, Continue -> traveller details,
+BKK -> SIN, US$14.99. No checkout started.
+- Removed worktrees peregrine-airport-search and peregrine-merge-airport. site/ on main at fb71dcd.
+- Local branches meta-ads-admin, guide-click-beacon, airport-search-cleanup are merged and can be deleted;
+  claude/pricing-and-design-v1 still waiting for Liam's call. Nothing else open.
+
 2026-12-16 (airport search cleanup), Claude Code: branch `airport-search-cleanup` (site repo, 4657898), PREVIEW
 ONLY, NOT MERGED, waiting for Liam's OK. Preview: https://peregrin-demo-git-airport-search-cleanup-peregrin.vercel.app
 (Vercel login). Worktree: /Users/liamconroy/Projects/peregrine-airport-search. Tests 368/368 (12 new in
