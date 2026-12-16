@@ -1,5 +1,14 @@
 # Peregrin Travel — state
 
+2026-12-16 (guide click beacon, final), Claude Code: `guide-click-beacon` MERGED to main with Liam's OK (c4ae5f3)
+and LIVE. Tests 356/356 on the merged tree and again on main. Verified on www.peregrin.travel + PostHog: clicked the
+Peru guide booking box at 08:43 UTC; PostHog has guide_box_viewed, then guide_to_product_click {slug
+proof-of-onward-travel-peru, position box, destination LIM, lang en} 0.4s before the page left, then the homepage
+pageview with utm_source=guide. Test browser is peregrin_internal.
+- Removed worktrees peregrine-merge-beacon and peregrine-guide-box. site/ on main at c4ae5f3.
+- Local branches meta-ads-admin and guide-click-beacon are merged and can be deleted; claude/pricing-and-design-v1
+  still waiting for Liam's call (recommend delete). Nothing else open.
+
 2026-12-16 (Meta ads, final), Claude Code: `meta-ads-admin` MERGED to main with Liam's OK (f402194) and LIVE.
 Tests 356/356 on the merged tree. One later run on main had 1 failure that did not repeat in 19 further runs; I
 could not catch which test (intermittent, not investigated further). Verified on www.peregrin.travel: pixel loads
