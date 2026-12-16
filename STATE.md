@@ -1,5 +1,12 @@
 # Peregrin Travel — state
 
+2026-12-16 (SEO batch 1, NZ follow-up), Claude Code: same branch `seo-airlines-batch-1`, now 6fda700, PREVIEW ONLY,
+NOT MERGED, waiting for Liam's OK. NZ guide: new meta (151 chars, set in seo-targets.js too, which overrides the
+guide's own), intro and step 3 now say paid ticket, and the FAQ "real, checkable booking" line now says booked and
+paid for. Checker: NZ result shows the paid-ticket line + guide link, no buy button or search link
+(`paidTicketOnly` in data/checker.json). Checker FAQ schema softened (most countries; a few such as NZ need a paid
+ticket). No ES/RU/HI NZ pages; hub entry has no claim, left alone. Tests 382/382.
+
 2026-12-16 (SEO batch 1: airline pages + NZ fix), Claude Code: branch `seo-airlines-batch-1` (site repo, a0267ac),
 PREVIEW ONLY, NOT MERGED, waiting for Liam's OK. Brief: automation/seo-batch-2026-12-16/BRIEF.md. Preview:
 https://peregrin-demo-git-seo-airlines-batch-1-peregrin.vercel.app/airlines (Vercel login). Worktree:
