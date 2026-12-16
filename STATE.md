@@ -1,5 +1,12 @@
 # Peregrin Travel — state
 
+2026-12-16 (SEO batch 1 MERGED + live), Claude Code: seo-airlines-batch-1 merged to site main as e18a7fd. Tests on
+main 382/382. Live on www.peregrin.travel, all 200 with the right titles: /airlines, the 3 airline pages, NZ guide (new
+meta, no booking box). Checker NZ result and softened FAQ schema live; sitemap has the 4 /airlines URLs. IndexNow: 200 OK
+for 9 URLs (5 above + Philippines, Thailand, Bali, Fiji guides). Worktrees and the local branch removed. Earlier today:
+local branches meta-ads-admin, guide-click-beacon, airport-search-cleanup, claude/pricing-and-design-v1 deleted
+(GitHub untouched). Possible later tweak: checker "last updated" shows first-published date, not updated date.
+
 2026-12-16 (SEO batch 1, NZ follow-up), Claude Code: same branch `seo-airlines-batch-1`, now 6fda700, PREVIEW ONLY,
 NOT MERGED, waiting for Liam's OK. NZ guide: new meta (151 chars, set in seo-targets.js too, which overrides the
 guide's own), intro and step 3 now say paid ticket, and the FAQ "real, checkable booking" line now says booked and
