@@ -1,5 +1,14 @@
 # Peregrin Travel — state
 
+2026-12-16 (search-form-ux MERGED + live), Claude Code: merged to site main as 6236435. Tests on main 394/394.
+Checked on www.peregrin.travel at desktop and 375px phone size, no checkout: placeholder + 6 popular (IST MNL BKK MAD
+CDG AMS) on focus; "s" suggests; "bang" -> Bangkok (BKK) first; Bangkok then Singapore, focus moves to To, fields show
+City (CODE); 2 travellers US$22.98 on the line and the button; Continue -> "Bangkok (BKK) -> Singapore (SIN)" with
+Change back (fields and travellers kept); Peru guide link prefills Lima (LIM), To empty, date default. Guide-link focus
+on To not confirmable with the browser pane in the background (code unchanged; worked locally). Worktrees and local
+branch removed. Next: follow-up branch for traveller-style city names on large airports (Liam's brief was cut off;
+asked him for the rest).
+
 2026-12-16 (search-form-ux), Claude Code: branch `search-form-ux` (site repo, da1c7a0), PREVIEW ONLY, NOT MERGED,
 waiting for Liam's OK. Worktree /Users/liamconroy/Projects/peregrine-search-ux. Preview:
 https://peregrin-demo-git-search-form-ux-peregrin.vercel.app (2+ letter search 401s there: Preview's Duffel key is
