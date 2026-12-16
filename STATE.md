@@ -1,5 +1,14 @@
 # Peregrin Travel — state
 
+2026-12-16 (Meta env on preview), Claude Code: meta-ads-admin 39f333e (test now uses the real pixel ID
+2340030860187063; old ID 1006200979236799 was only in that test and an older STATE entry, both fixed; no hardcoded
+ID in code). Tests 334/334. PREVIEW ONLY, NOT MERGED. On the preview: pixel loads with 2340030860187063, Meta
+serves its config for it, PageView processed by fbevents (eventCount 1); search_submitted (avionward) and
+search_results call fbq ViewContent (checked with fbq stubbed, nothing sent).
+- Not confirmed: the PageView hit reaching Meta (my browser tools can't see facebook.com requests); a real route
+  search on the preview (preview Duffel key invalid, /api/places returns nothing); /admin/overview Meta card
+  (needs the admin password, Liam to sign in). META_ADS_TOKEN deliberately not set.
+
 2026-12-16 (housekeeping), Claude Code: no code changed. Confirmed addcece and 83b7a2b on origin/main and live
 (Peru guide box with US$14.99 links to /?to=LIM; homepage calendar month dropdown, 24 months). site/ is on
 meta-ads-admin and clean (its work was committed as 5a59dc1). With Liam's OK removed worktrees
@@ -87,7 +96,7 @@ for Liam's OK. Preview: https://peregrin-demo-git-meta-ads-admin-peregrin.vercel
   Traffic sources and Paid by source.
 - /admin/overview "Meta ads" card (Marketing API, cached 30 min; without token shows own bookings/revenue + "Connect
   Meta to see spend").
-- Liam to add in Vercel (Production + Preview): META_PIXEL_ID=1006200979236799, META_CAPI_TOKEN (Events Manager >
+- Liam to add in Vercel (Production + Preview): META_PIXEL_ID=2340030860187063, META_CAPI_TOKEN (Events Manager >
   pixel > Settings > Conversions API > Generate access token), META_ADS_TOKEN (system user, ads_read). Optional:
   META_CAPI_TEST_CODE for testing. Ads' URL parameters must carry utm_content={{ad.id}} for per-ad bookings.
 - Not verified: real Meta API calls (no token yet), pixel firing (env not set). Check both on the preview after env.
