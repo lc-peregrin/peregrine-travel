@@ -1,5 +1,20 @@
 # Peregrin Travel — state
 
+2026-12-16 (airport search cleanup), Claude Code: branch `airport-search-cleanup` (site repo, 4657898), PREVIEW
+ONLY, NOT MERGED, waiting for Liam's OK. Preview: https://peregrin-demo-git-airport-search-cleanup-peregrin.vercel.app
+(Vercel login). Worktree: /Users/liamconroy/Projects/peregrine-airport-search. Tests 368/368 (12 new in
+test/airport-search.test.js, on Duffel responses recorded with the local test key in test/fixtures/places/).
+- /api/places: allowlist data/commercial-airports.json (OurAirports, scheduled + large/medium + IATA: 3,244 airports,
+  WSI included as large), aliases data/place-aliases.json (121 keys: brief list, main airports of London/Paris/NYC/
+  Bangkok/Tokyo/Milan/Istanbul/Sao Paulo/Seoul/Rome/Warsaw/Luanda, ES/RU/HI for top 30 searched cities from
+  PostHog), rank, max 5, Cache-Control public s-maxage=86400. Build scripts in scripts/. City-code mapping and
+  unknown_airport hold untouched (airportsOnly only got an optional limit).
+- Judgement calls: an alias city's airport order ranks above size/name (else STN/LTN beat LHR and Long Beach beats
+  London City); Duffel's fuzzy non-matches are dropped when anything matches (removes FKI for bangkok). LAD has
+  scheduled_service=no in OurAirports (replaced by NBJ), so it's dropped; Luanda alias -> NBJ.
+- Preview: aliases (bali, Париж) answer from data; other queries 401 (preview Duffel key invalid). Edge cache hit
+  not verified (needs live). Local run with the test key matched the tests.
+
 2026-12-16 (guide click beacon, final), Claude Code: `guide-click-beacon` MERGED to main with Liam's OK (c4ae5f3)
 and LIVE. Tests 356/356 on the merged tree and again on main. Verified on www.peregrin.travel + PostHog: clicked the
 Peru guide booking box at 08:43 UTC; PostHog has guide_box_viewed, then guide_to_product_click {slug
