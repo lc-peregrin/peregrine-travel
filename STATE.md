@@ -1,5 +1,17 @@
 # Peregrin Travel — state
 
+2026-12-16 (Meta ads, final), Claude Code: `meta-ads-admin` MERGED to main with Liam's OK (f402194) and LIVE.
+Tests 356/356 on the merged tree. One later run on main had 1 failure that did not repeat in 19 further runs; I
+could not catch which test (intermittent, not investigated further). Verified on www.peregrin.travel: pixel loads
+with 2340030860187063, PageView processed; a real BKK -> SIN search on the homepage called fbq ViewContent once and
+went to the traveller details step (no checkout started). META_ADS_TOKEN still not set, so the admin Meta card
+shows the "Connect Meta" state (card itself not checked: needs admin password, Liam said skip).
+- Not seen directly: the hits reaching Meta (browser tools can't see facebook.com requests). Check Events Manager
+  for PageView/ViewContent from www.peregrin.travel. My test search also sent PostHog events (route_entered,
+  search_submitted, checkout_started) from a browser marked peregrin_internal.
+- Merge worktree removed; site/ now on main at f402194. Local branch meta-ads-admin is merged, can be deleted.
+- Still open: guide-click-beacon (worktree /Users/liamconroy/Projects/peregrine-guide-box), waiting for Liam's OK.
+
 2026-12-16 (Meta env on preview), Claude Code: meta-ads-admin 39f333e (test now uses the real pixel ID
 2340030860187063; old ID 1006200979236799 was only in that test and an older STATE entry, both fixed; no hardcoded
 ID in code). Tests 334/334. PREVIEW ONLY, NOT MERGED. On the preview: pixel loads with 2340030860187063, Meta
