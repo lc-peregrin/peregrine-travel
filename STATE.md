@@ -1,5 +1,15 @@
 # Peregrin Travel — state
 
+2026-12-16 (search-form-ux), Claude Code: branch `search-form-ux` (site repo, da1c7a0), PREVIEW ONLY, NOT MERGED,
+waiting for Liam's OK. Worktree /Users/liamconroy/Projects/peregrine-search-ux. Preview:
+https://peregrin-demo-git-search-form-ux-peregrin.vercel.app (2+ letter search 401s there: Preview's Duffel key is
+invalid, as before). Tests 394/394 (12 new in test/search-form-ux.test.js). From/To start empty; popular 6 = IST MNL
+BKK MAD CDG AMS (PostHog search_submitted, 180 days, a field still on the old BKK/SIN default not counted, uniq people
+per airport); 1-letter answered locally; City (CODE) labels; auto-pick only 3+ letters; keyboard; live price + Continue
+price; details step City (CODE) + Change. New event airport_picked. data/commercial-airports.json rebuilt with city and
+name (same 3,244 codes). Screenshots: screenshots/search-form-ux/. Popular list rebuild needs a PostHog personal API
+key (scripts/build-popular-airports.mjs); today's file was built from the same query run through the PostHog connector.
+
 2026-12-16 (SEO batch 1 MERGED + live), Claude Code: seo-airlines-batch-1 merged to site main as e18a7fd. Tests on
 main 382/382. Live on www.peregrin.travel, all 200 with the right titles: /airlines, the 3 airline pages, NZ guide (new
 meta, no booking box). Checker NZ result and softened FAQ schema live; sitemap has the 4 /airlines URLs. IndexNow: 200 OK
