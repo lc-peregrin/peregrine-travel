@@ -1,5 +1,20 @@
 # Peregrin Travel — state
 
+2026-12-24 (SEO queue: housekeeping MERGED + live; 5 branches and the Brazil e-visa page BLOCKED), Claude Code: site
+main 6ddb3f2, tests 397/397, checked on preview and on www.peregrin.travel.
+- BLOCKED: seo-malaysia, seo-belize, seo-guatemala, seo-ecuador-ctr, seo-brazil-ctr are not on GitHub or this Mac
+  (never pushed, as far as can be seen). Nothing merged. There is also no Belize guide on the site.
+- BLOCKED: /blog/brazil-e-visa-flight-reservation not started. Its copy, peregrin/seo-daily/2026-12-24.md, is not in
+  the repo, on this Mac or in Drive. Needs saving into automation/. No copy was invented.
+- noindex audit: no rankable page had one, none removed. It stays on /verify, /nomad-pass, /admin/*,
+  /waitlist/unsubscribe, missing /airlines pages, /onward-ticket/example-country, and the hotel booking, complete and
+  cancel pages (hidden). /hotels (4 languages) 302s to the homepage while HOTELS_ENABLED is off. No RU/HI guides exist.
+- Sitemap: 83 URLs, all 48 EN + 16 ES guides, guide lastmod 2026-12-24 at Liam's request (GUIDES_LASTMOD_FLOOR in
+  server.js; later front-matter dates win). llms.txt unchanged (no merged branches to add).
+- Homepage: country count comes from the visa hub rows (34 -> 38, 4 languages); checker guide count too (34 -> 37).
+  Sample card dates now roll in the served HTML, not only after the script runs.
+- IndexNow: 200 OK for /, /es, /ru, /hi, /onward-ticket-checker. Worktree and local branch removed.
+
 2026-12-16 (search-form-ux MERGED + live), Claude Code: merged to site main as 6236435. Tests on main 394/394.
 Checked on www.peregrin.travel at desktop and 375px phone size, no checkout: placeholder + 6 popular (IST MNL BKK MAD
 CDG AMS) on focus; "s" suggests; "bang" -> Bangkok (BKK) first; Bangkok then Singapore, focus moves to To, fields show
