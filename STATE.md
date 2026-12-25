@@ -1,5 +1,20 @@
 # Peregrin Travel — state
 
+2026-12-25 (multi-site), Claude Code: branch `multi-site` (site repo, bc3de4c), PREVIEW ONLY, NOT MERGED, waiting for
+Liam's OK. Worktree /Users/liamconroy/Projects/peregrine-multi-site. Tests 424/424.
+- Previews: Peregrin https://peregrin-demo-git-multi-site-peregrin.vercel.app and demo brand "Harbourline"
+  https://peregrin-demo-git-multi-site-example-peregrin.vercel.app (branch multi-site-example = same code + empty commit).
+- One config per brand in sites/ (how-to: sites/README.md). The hostname picks the brand; unknown hosts get a plain 404.
+- Orders, Stripe payments, refunds, PostHog events and alert emails carry the site id. Supplier requests carry it in the
+  Idempotency-Key only (their API refuses extra fields).
+- Changes order handling when merged: empty flights / no reference / unreadable PDF are HELD and Liam alerted (replaces
+  the 6 Dec rule that sent unreadable PDFs); 60-minute alert with a signed 7-day refund link replaces the 2h alert. The
+  existing 12h auto-refund is unchanged.
+- Peregrin proof: 121 pages x 5 modes same text (only addition: PostHog site tag line); homepage, guide, checkout and FAQ
+  pixel-identical at desktop and phone; sample PDF byte-identical. Files in screenshots/multi-site/.
+- Not tested: a paid Stripe test checkout, real emails, real supplier calls.
+- Next: Liam's OK to merge. After merge: tests on main, check live, remove worktree and both branches.
+
 2026-12-24 (SEO queue: housekeeping MERGED + live; 5 branches and the Brazil e-visa page BLOCKED), Claude Code: site
 main 6ddb3f2, tests 397/397, checked on preview and on www.peregrin.travel.
 - BLOCKED: seo-malaysia, seo-belize, seo-guatemala, seo-ecuador-ctr, seo-brazil-ctr are not on GitHub or this Mac
