@@ -1,5 +1,21 @@
 # Peregrin Travel — state
 
+2026-12-26 (onwardticketforvisa.com), Claude Code: second Vercel project LIVE AS A CLOSED DRAFT, no orders possible.
+Branch `multi-site` (cd71459), still NOT merged; main and peregrin.travel untouched (6ddb3f2). Tests 429/429.
+- BLOCKED: Liam's attached copy file (config table, homepage, FAQ, legal text, layout B) never arrived; not on this Mac or
+  in Drive. The site shows [Placeholder] text, stand-in prices, colours and logo. Nothing was invented for legal pages.
+- Vercel project `onwardticketforvisa` (https://onwardticketforvisa.vercel.app): production branch multi-site, builds that
+  branch only, SITES_ONLY=onwardticketforvisa, FULFILMENT_MODE=avionward, both domains added. No keys added yet.
+- DNS at Namecheap (not added yet): A @ 216.198.79.1; CNAME www ad9fd3954a4ea8dd.vercel-dns-017.com. Resend's records
+  still to be read after Liam adds the domain there. Resend's send MX needs Custom MX, which may stop Namecheap forwarding.
+- Shared Stripe account: this site's orders carry their own labels (stripe-records.js), so Peregrin's live server ignores
+  them and this one ignores Peregrin's. Stripe checkout shows this brand; the card statement still starts with the
+  account's own prefix. Suffix ONWARDVISA.
+- acceptingOrders stays false until Liam says the test order passed. Test order: /admin/test-order (owner only, 2 hours),
+  refused while the site is a draft.
+- Not tested: real Stripe checkout (incl. its branding), real emails, real supplier order.
+- Next: get the copy file, fill in the site, Liam adds DNS + keys + webhook + 5-minute cron, then one test order.
+
 2026-12-25 (multi-site), Claude Code: branch `multi-site` (site repo, bc3de4c), PREVIEW ONLY, NOT MERGED, waiting for
 Liam's OK. Worktree /Users/liamconroy/Projects/peregrine-multi-site. Tests 424/424.
 - Previews: Peregrin https://peregrin-demo-git-multi-site-peregrin.vercel.app and demo brand "Harbourline"
