@@ -1,5 +1,20 @@
 # Peregrin Travel — state
 
+2026-12-26 (supplier order faults, both sites), Claude Code:
+- Test order PAO472449530 on onwardticketforvisa.com: paid, supplier marked it ready, NOT delivered. Our site held the PDF:
+  no flight details from the supplier, text unreadable, and it says "This is an Electronic Ticket". Orders stay closed.
+- Causes found: new PAO order numbers were refused, orders in manual review were never rechecked, admin buttons were broken.
+  Fixed and LIVE on onwardticketforvisa.com (multi-site ecba6b7, 439/439).
+- PEREGRIN FIX NOT LIVE, waiting for Liam's OK. Local branch fix-supplier-order-numbers, not pushed, 405/405:
+  94f3a75 = the approved fix (diff: reports/peregrin-order-fix-2026-12-26.diff); PAO741059340 and PAO313123066 can never be auto-sent.
+  ab09182 = extra, optional: hold unreadable PDFs for Liam (diff: reports/peregrin-hold-unreadable-pdfs-2026-12-26.diff).
+  Today live Peregrin sends them unchecked; AV-735005's was headed "E-Ticket" with a fare.
+- Liam emailed those two customers by hand on 26 Dec with the supplier's PDFs. PAO741059340's says "Electronic Ticket" and
+  shows a stranger's email and phone; PAO313123066's shows EZE, not AEP as ordered.
+- CHECK: AV-215257 (review since 22 Dec) and AV-395790 (19 Dec) have no delivery email on record.
+- Before onwardticketforvisa.com opens: add DUFFEL_API_KEY in its Vercel project (city search fails without it) and get
+  correct PDFs plus flight details from the supplier.
+
 2026-12-26 (onwardticketforvisa.com, setup check): domain, HTTPS and Resend DNS are right; keys are set in Vercel. Still closed.
 - FIXED by Liam: cron-job.org password. The 5-minute check ran at 02:45 and 02:50 (WITA) without errors.
 - Sender is now reservations@send.onwardticketforvisa.com; replies go to hello@ (e7c7c1d on multi-site, tests 434/434).
