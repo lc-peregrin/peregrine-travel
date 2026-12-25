@@ -1,5 +1,16 @@
 # Peregrin Travel — state
 
+2026-12-26 (onwardticketforvisa.com, later): REAL COPY IN AND DEPLOYED, still closed to orders. Branch multi-site 7441015,
+not merged; peregrin.travel untouched (main 6ddb3f2, 121 pages x 5 modes same text). Tests 429/429.
+- Built from site-briefs/site-01-onwardticketforvisa.md: config, homepage, FAQ, refund, contact. Replaces the draft below.
+- NEEDS LIAM'S OK before opening: terms (put together only from the brief's own sentences) and privacy (the brief has none:
+  Peregrin's policy with this brand, owner and email).
+- QUESTION: the brief says "You choose the flight" / "whichever airline you choose", but customers pick route and date only.
+- Extra travellers pay the full price (14.99 / 19.99), from "One price per traveller". Statement suffix is ONWARDTICKET
+  ("ONWARDTICKET VISA" doesn't fit behind the account name). Newsletter box off (it feeds Peregrin's list).
+- DNS, Resend, Stripe webhook, Vercel keys and the 5-minute cron are still to be added by Liam. No guides yet.
+- Next: those steps, then one test order via /admin/test-order, then acceptingOrders true on Liam's word.
+
 2026-12-26 (onwardticketforvisa.com), Claude Code: second Vercel project LIVE AS A CLOSED DRAFT, no orders possible.
 Branch `multi-site` (cd71459), still NOT merged; main and peregrin.travel untouched (6ddb3f2). Tests 429/429.
 - BLOCKED: Liam's attached copy file (config table, homepage, FAQ, legal text, layout B) never arrived; not on this Mac or
