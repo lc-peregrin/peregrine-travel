@@ -5,7 +5,8 @@ not merged; peregrin.travel untouched (main 6ddb3f2, 121 pages x 5 modes same te
 - Built from site-briefs/site-01-onwardticketforvisa.md: config, homepage, FAQ, refund, contact. Replaces the draft below.
 - NEEDS LIAM'S OK before opening: terms (put together only from the brief's own sentences) and privacy (the brief has none:
   Peregrin's policy with this brand, owner and email).
-- QUESTION: the brief says "You choose the flight" / "whichever airline you choose", but customers pick route and date only.
+- DONE (Liam OK, 83063e9): "You choose the flight" now says "the route and date"; the airline line now says "whichever
+  airline the reservation is with".
 - Extra travellers pay the full price (14.99 / 19.99), from "One price per traveller". Statement suffix is ONWARDTICKET
   ("ONWARDTICKET VISA" doesn't fit behind the account name). Newsletter box off (it feeds Peregrin's list).
 - DNS, Resend, Stripe webhook, Vercel keys and the 5-minute cron are still to be added by Liam. No guides yet.
