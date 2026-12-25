@@ -1,10 +1,10 @@
 # Peregrin Travel — state
 
-2026-12-26 (onwardticketforvisa.com, later): REAL COPY IN AND DEPLOYED, still closed to orders. Branch multi-site 7441015,
-not merged; peregrin.travel untouched (main 6ddb3f2, 121 pages x 5 modes same text). Tests 429/429.
+2026-12-26 (onwardticketforvisa.com, later): REAL COPY IN AND DEPLOYED, still closed to orders. Branch multi-site, latest commit "NSW governing law",
+not merged; peregrin.travel untouched (main 6ddb3f2, 121 pages x 5 modes same text). Tests 430/430.
 - Built from site-briefs/site-01-onwardticketforvisa.md: config, homepage, FAQ, refund, contact. Replaces the draft below.
-- NEEDS LIAM'S OK before opening: terms (put together only from the brief's own sentences) and privacy (the brief has none:
-  Peregrin's policy with this brand, owner and email).
+- Terms and privacy APPROVED by Liam 2026-12-26, after adding NSW governing law to the terms. The privacy page names
+  PostHog automatically once POSTHOG_KEY is set in the new Vercel project (not set yet, so analytics are off).
 - DONE (Liam OK, 83063e9): "You choose the flight" now says "the route and date"; the airline line now says "whichever
   airline the reservation is with".
 - Extra travellers pay the full price (14.99 / 19.99), from "One price per traveller". Statement suffix is ONWARDTICKET
