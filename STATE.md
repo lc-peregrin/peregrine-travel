@@ -1,7 +1,8 @@
 # Peregrin Travel — state
 
 2026-12-26 (onwardticketforvisa.com, later): REAL COPY IN AND DEPLOYED, still closed to orders. Branch multi-site, latest commit "NSW governing law",
-not merged; peregrin.travel untouched (main 6ddb3f2, 121 pages x 5 modes same text). Tests 430/430.
+not merged; peregrin.travel not touched by this work. Tests 430/430. NOTE: main has since moved to c1d8415 (SEO guides,
+separate work). multi-site was built on 6ddb3f2, so main must be merged into it (3 conflicts) before the two ever join.
 - Built from site-briefs/site-01-onwardticketforvisa.md: config, homepage, FAQ, refund, contact. Replaces the draft below.
 - Terms and privacy APPROVED by Liam 2026-12-26, after adding NSW governing law to the terms. The privacy page names
   PostHog automatically once POSTHOG_KEY is set in the new Vercel project (not set yet, so analytics are off).
