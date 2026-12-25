@@ -1,10 +1,11 @@
 # Peregrin Travel — state
 
 2026-12-26 (onwardticketforvisa.com, setup check): domain, HTTPS and Resend DNS are right; keys are set in Vercel. Still closed.
-- BLOCKER for Liam: cron-job.org reaches the site but gets 401 (its password does not match CRON_SECRET).
+- FIXED by Liam: cron-job.org password. The 5-minute check ran at 02:45 and 02:50 (WITA) without errors.
 - Sender is now reservations@send.onwardticketforvisa.com; replies go to hello@ (e7c7c1d on multi-site, tests 434/434).
 - New private page /admin/setup-check on that site tests Stripe permissions, webhook, email, supplier and the 5-minute check
-  without charging anything. Liam opens it (needs ADMIN_PASSWORD); results also land in the Vercel logs. Not yet run.
+  without charging anything. Run 02:49 on 26 Dec: all 13 checks passed, 46.5 supplier credits.
+- NEXT: Liam places one real test order via /admin/test-order. Orders stay closed until Liam says it passed.
 - To confirm: AVIONWARD_WEBHOOK_SECRET was added there. If the supplier's webhook address was changed to the new domain,
   Peregrin stops getting its own supplier messages (its 5-minute check would still catch orders).
 
