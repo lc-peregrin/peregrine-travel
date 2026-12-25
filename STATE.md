@@ -5,10 +5,11 @@
   no flight details from the supplier, text unreadable, and it says "This is an Electronic Ticket". Orders stay closed.
 - Causes found: new PAO order numbers were refused, orders in manual review were never rechecked, admin buttons were broken.
   Fixed and LIVE on onwardticketforvisa.com (multi-site ecba6b7, 439/439).
-- PEREGRIN FIX NOT LIVE, waiting for Liam's OK. Local branch fix-supplier-order-numbers, not pushed, 405/405:
-  94f3a75 = the approved fix (diff: reports/peregrin-order-fix-2026-12-26.diff); PAO741059340 and PAO313123066 can never be auto-sent.
-  ab09182 = extra, optional: hold unreadable PDFs for Liam (diff: reports/peregrin-hold-unreadable-pdfs-2026-12-26.diff).
-  Today live Peregrin sends them unchecked; AV-735005's was headed "E-Ticket" with a fare.
+- PEREGRIN ORDER FIX LIVE on main (94f3a75, 405/405, deployed 03:29 on 26 Dec; diff: reports/peregrin-order-fix-2026-12-26.diff).
+  PAO741059340 and PAO313123066 are blocked from automatic sending.
+- NOT live, Liam chose "order fix only": holding unreadable PDFs (local branch hold-unreadable-pdfs, ab09182, not pushed;
+  diff: reports/peregrin-hold-unreadable-pdfs-2026-12-26.diff). So Peregrin still sends unreadable PDFs to customers
+  unchecked and alerts Liam afterwards; AV-735005's was headed "E-Ticket" with a fare.
 - Liam emailed those two customers by hand on 26 Dec with the supplier's PDFs. PAO741059340's says "Electronic Ticket" and
   shows a stranger's email and phone; PAO313123066's shows EZE, not AEP as ordered.
 - CHECK: AV-215257 (review since 22 Dec) and AV-395790 (19 Dec) have no delivery email on record.
