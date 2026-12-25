@@ -1,5 +1,13 @@
 # Peregrin Travel — state
 
+2026-12-26 (onwardticketforvisa.com, setup check): domain, HTTPS and Resend DNS are right; keys are set in Vercel. Still closed.
+- BLOCKER for Liam: cron-job.org reaches the site but gets 401 (its password does not match CRON_SECRET).
+- Sender is now reservations@send.onwardticketforvisa.com; replies go to hello@ (e7c7c1d on multi-site, tests 434/434).
+- New private page /admin/setup-check on that site tests Stripe permissions, webhook, email, supplier and the 5-minute check
+  without charging anything. Liam opens it (needs ADMIN_PASSWORD); results also land in the Vercel logs. Not yet run.
+- To confirm: AVIONWARD_WEBHOOK_SECRET was added there. If the supplier's webhook address was changed to the new domain,
+  Peregrin stops getting its own supplier messages (its 5-minute check would still catch orders).
+
 2026-12-26 (onwardticketforvisa.com, later): REAL COPY IN AND DEPLOYED, still closed to orders. Branch multi-site, latest commit "NSW governing law",
 not merged; peregrin.travel not touched by this work. Tests 430/430. NOTE: main has since moved to c1d8415 (SEO guides,
 separate work). multi-site was built on 6ddb3f2, so main must be merged into it (3 conflicts) before the two ever join.
